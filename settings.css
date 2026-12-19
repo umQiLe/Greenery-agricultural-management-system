@@ -1,140 +1,57 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
-body {
-    background-image: url(images/wrapper-background.png);
-    margin-top: 20px;
-    font-family: 'Poppins', sans-serif;
-    background-size: cover;
+.settings-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 1.5rem;
+  margin-top: 1.75rem;
+  align-items: start;
 }
 
-*{
-    font-family: 'Poppins', sans-serif;
+.profile-form, .settings-summary {
+  min-width: 0;
+  display: grid;
 }
 
-.__cf_email__ {
-    color: #4caf50 !important;
-}
-.container light-style flex-grow-1 container-p-y{
-    margin-bottom: 50px !important;
-    padding-bottom: 50px !important;
+.settings-summary {
+  gap: 1.25rem;
 }
 
-.ui-w-80 {
-    width : 80px !important;
-    height: auto;
+.settings-summary h2, .settings-summary p {
+  margin: 0 0 .8rem;
 }
 
-.btn-default {
-    border-color: rgba(24, 28, 33, 0.1);
-    background  : rgba(0, 0, 0, 0);
-    color       : #4E5155;
+.profile-form label {
+  margin: 1.25rem 0 .4rem;
 }
 
-label.btn {
-    margin-bottom: 0;
+.profile-form label:first-child {
+  margin-top: 0;
 }
 
-.btn-outline-primary {
-    border-color: #4caf50 !important;
-    background  : transparent;
-    color       : #4caf50 !important;
+.profile-form small {
+  margin-top: .35rem;
 }
 
-.btn-outline-primary:hover {
-    background-color: #4caf50 !important; 
-    color: #ffffff !important; 
-    border-color: #4caf50 !important;
-}
-.btn {
-    cursor: pointer;
+.profile-form textarea {
+  resize: vertical;
 }
 
-.btn-primary {
-    background-color: #4caf50 !important;
-    color: #fff !important; 
-    border-color: #4caf50 !important; 
+.profile-actions {
+  display: flex;
+  gap: .75rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
 }
 
-.text-light {
-    color: #babbbc !important;
+#profile-status:not(:empty) {
+  margin-top: .75rem;
 }
 
-.btn-facebook {
-    border-color: rgba(0, 0, 0, 0);
-    background  : #3B5998;
-    color       : #fff;
+.settings-summary #reset-demo {
+  color: #903729;
+  border-color: #b46556;
+  background: white;
 }
 
-.btn-instagram {
-    border-color: rgba(0, 0, 0, 0);
-    background  : #000;
-    color       : #fff;
-}
-
-.card {
-    background-clip: padding-box;
-    box-shadow     : 0 1px 4px rgba(24, 28, 33, 0.012);
-}
-
-.row-bordered {
-    overflow: hidden;
-}
-
-.alert a {
-    color: #4caf50 !important; 
-}
-
-.account-settings-fileinput {
-    position  : absolute;
-    visibility: hidden;
-    width     : 1px;
-    height    : 1px;
-    opacity   : 0;
-}
-
-.account-settings-links .list-group-item.active {
-    font-weight: bold !important;
-}
-
-html:not(.dark-style) .account-settings-links .list-group-item.active {
-    background: transparent !important;
-}
-
-.account-settings-multiselect~.select2-container {
-    width: 100% !important;
-}
-
-.light-style .account-settings-links .list-group-item {
-    padding     : 0.85rem 1.5rem;
-    border-color: rgba(24, 28, 33, 0.03) !important;
-}
-
-.light-style .account-settings-links .list-group-item.active {
-    color: #4e5155 !important;
-}
-
-.material-style .account-settings-links .list-group-item {
-    padding     : 0.85rem 1.5rem;
-    border-color: rgba(24, 28, 33, 0.03) !important;
-}
-
-.material-style .account-settings-links .list-group-item.active {
-    color: #4e5155 !important;
-}
-
-.dark-style .account-settings-links .list-group-item {
-    padding     : 0.85rem 1.5rem;
-    border-color: rgba(255, 255, 255, 0.03) !important;
-}
-
-.dark-style .account-settings-links .list-group-item.active {
-    color: #fff !important;
-}
-
-.light-style .account-settings-links .list-group-item.active {
-    color: #4E5155 !important;
-}
-
-.light-style .account-settings-links .list-group-item {
-    padding     : 0.85rem 1.5rem;
-    border-color: rgba(24, 28, 33, 0.03) !important;
+@media (max-width: 760px) {
+  .settings-grid { grid-template-columns: 1fr; }
 }

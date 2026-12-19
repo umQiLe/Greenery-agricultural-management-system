@@ -1,370 +1,55 @@
-<!DOCTYPE html>
-    <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <title>Green and Crop Management</title>
-        <meta name="description" content="Green and Crop">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta property="og:title" content="Home">
-        <meta property="og:type" content="website">
-        <link rel="stylesheet" href="homepage.css">
-        <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-        <link href="https://fonts.googleapis.com/css?family=Montserrat:500&display=swap" rel="stylesheet">
-        <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-        <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
-        <link rel="stylesheet" href="https://unpkg.com/flickity@2/dist/flickity.min.css">
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.2.0/fonts/remixicon.css">
-        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    </head>
-    <body>
-        <div class="wrapper">
-            <nav class="nav">
-                <div class="nav-logo">
-                    <a class="logo" href="homepage.html"><img src="images/Greenery.svg" alt="logo"></a>
-                </div>
-                <div class="nav-menu" id="navMenu">
-                    <ul>
-                        <li><a href="homepage.html" class="link active">Home</a></li>
-                        <li><a href="pricing.html" class="link">Pricing</a></li>
-                        <li><a href="Community.html" class="link">Community</a></li>
-                        <li><a href="learning/learning.html" class="link">Learning</a></li>
-                        <li><a href="farmhub.html" class="link">Farm Hub</a></li>
-                    </ul>
-                </div>
-                <div class="nav-button">
-                    <a href="login.html">
-                        <button class="btn white-btn" id="loginBtn" onclick="login()">Sign In</button>
-                    </a>
-                    <a href="signUp.html">
-                        <button class="btn" id="registerBtn" onclick="register()">Sign Up</button>
-                    </a>
-                </div>
-                <div class="nav-menu-btn">
-                    <i class="bx bx-menu" onclick="myMenuFunction()"></i>
-                </div>
-            </nav>
-            <div class="content-container">
-                <section class="content">
-                    <div class="content-text">
-                        <h1 class="animate"><b>Greenery</b></h1> 
-                        <h3 class="animate">Green and Crop Management</h3>
-                        <p class="animate">The global food landscape is changing dramatically. The world's population <br>
-                            is projected to reach over 9 billion by 2050, creating a looming demand on our agricultural systems. <br>
-                            Alongside this growth comes a growing focus on environmental sustainability. <br>
-                            Efficient crop management, which encompasses practices like optimizing yields and minimizing environmental impact, <br>
-                            is no longer an option, but a necessity.</p>
-                        <a href="#" class="content-button1 animate">How it works?</a>    
-                        <a href="login.html" class="content-button2 animate">Get Started</a> 
-                    </div>
-                    <div class="content-img">
-                        <img src="images/nandhu-kumar-5NGTf4oD8RA-unsplash.jpg">
-                    </div>
-                </section>   
-            </div>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Greenery · Crop planning and local produce</title>
+  <link rel="icon" href="images/favicon.svg">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="homepage.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow"><span></span> Greenery field guide</p>
+        <h1>What will you<br>grow next?</h1>
+        <p class="intro">Compare crops for your soil and weather, explore local produce and learn from other growers.</p>
+        <div class="hero-actions">
+          <a class="btn" href="loggedInHomepage.html">Plan my crops <span aria-hidden="true">→</span></a>
+          <a href="loggedInHomepage.html?example=1">Try a sample farm</a>
         </div>
-        <div class="carousel" data-flickity = '{"wrapAround" : "true", "autoPlay": true}'>
-            <div class="carousel-cell" style="background-image: url(images/roman-synkevych-fjj7lVpCxRE-unsplash.jpg)"></div>
-            <div class="carousel-cell" style="background-image: url(images/irewolede-PvwdlXqo85k-unsplash.jpg)"></div>
-            <div class="carousel-cell" style="background-image: url(images/jan-kopriva-LTMaAwxanGk-unsplash.jpg)"></div>
-            <div class="carousel-cell" style="background-image: url(images/steven-weeks-DUPFowqI6oI-unsplash.jpg)"></div>
-            <div class="carousel-cell" style="background-image: url(images/wilsan-u-BCATbA86WAw-unsplash.jpg)"></div>
+      </div>
+    </section>
+    <div class="wrap discover">
+      <h2>Explore Greenery</h2>
+      <div class="destinations">
+        <a href="farmhub.html">
+          <img src="images/daniel-fazio-oK9EKfqv8HE-unsplash.jpg" alt="">
+          <h3>Farm Hub <span>↗</span></h3><p>Compare produce prices and try posting a buy or sell offer.</p>
+        </a>
+        <a href="learning/learning.html">
+          <img src="images/roman-synkevych-fjj7lVpCxRE-unsplash.jpg" alt="">
+          <h3>Learning <span>↗</span></h3><p>Follow short lessons on soil, irrigation and crop management.</p>
+        </a>
+        <a href="Community.html">
+          <img src="images/nandhu-kumar-5NGTf4oD8RA-unsplash.jpg" alt="">
+          <h3>Community <span>↗</span></h3><p>Browse sample discussions and add a question of your own.</p>
+        </a>
+      </div>
+      <section id="faq">
+        <h2>Frequently asked questions</h2>
+        <div>
+          <details><summary>How do I start a crop plan?</summary><p>Open <a href="loggedInHomepage.html">My farm</a> and enter field conditions, or try the sample farm. Compare the examples and open each crop for details.</p></details>
+          <details><summary>Where is my data saved?</summary><p>Greenery is a local demo. This browser stores your profile, activity and drafts. Anyone using this browser can see them. Use sample data and <a href="settings.html">reset the demo</a> when you finish. Weather lookup sends the entered town to Open-Meteo only when requested.</p></details>
+          <details><summary>Can other farmers see my offers?</summary><p>Offers and posts stay on this device. You can explore the full flow without contacting another person or placing an order.</p></details>
+          <details><summary>Do I need a paid plan?</summary><p>All six <a href="learning/learning.html">courses</a> and demo tools are free to explore. Plan choices are previews. Greenery collects no payment details.</p></details>
         </div>
-
-        <section class="u-align-center u-clearfix u-grey-5 u-section-2" id="carousel_17a1">
-            <div class="about-us-heading">
-                <h1>About Us</h1>
-                <p>Learn, Connect and Promote</p>    
-            </div>
-            <div class="about-us-container">
-                <section class="about">
-                    <div class="about-image">
-                        <img src="images/daniel-fazio-oK9EKfqv8HE-unsplash.jpg">
-                    </div>
-                    <div class="about-content">
-                        <h2>Greeny scent</h2>
-                        <p>We're Greenery, a team fueled by a shared passion: making crop management accessible and empowering for everyone.
-                            We recognize the challenges, particularly for beginners navigating the complexities of agriculture. 
-                            That's why we created Greenery, a user-friendly platform designed to simplify your journey at every stage of crop cultivation.</p>
-                             <a href="#" class="read-more">Read More</a>
-                    </div>
-                </section>
-            </div>
-        </section>
-
-        <div class="articles">
-            <div class="articles-heading">
-                <h1>Articles</h1>
-            </div>
-
-            <div class="box-container">
-                <div class="box loading">
-                    <img src="images/arjun-mj-792-GkRUtes-unsplash.jpg" alt="Pest Control" class="card-image">
-                    <h3 class="title">Effective Pest Control</h3>
-                    <p class="description">Lorem ipsum dolor sit amet, consectetur adipiscing elit, 
-                        sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-                    </p>
-                    <a href="https://www.fieldroutes.com/blog/pest-control-methods" class="read-more-btn">Learn More</a>
-                </div>
-
-                <div class="box loading">
-                    <img src="images/lumin-osity-6DMht7wYt6g-unsplash.jpg" alt="Sustainable Crop Management" class="card-image">
-                    <h3 class="title">Sustainable Crop Management</h3>
-                    <p class="description">Lorem ipsum dolor sit amet, consectetur adipiscing elit, 
-                        sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-                    </p>
-                    <a href="https://www.mdpi.com/2077-0472/13/5/954" class="read-more-btn">Learn More</a>
-                </div>
-
-                <div class="box loading">
-                    <img src="images/irina-iriser-uPKgTRAflLY-unsplash.jpg" alt="Weather and crops" class="card-image">
-                    <h3 class="title">Climate Affects Crop Yields</h3>
-                    <p class="description">Lorem ipsum dolor sit amet, consectetur adipiscing elit, 
-                        sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-                    </p>
-                    <a href="https://www.nature.com/articles/s43016-022-00570-3" class="read-more-btn">Learn More</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="review-whole">
-            <div class="review-container">
-                <div class="container-left">
-                    <h1>Explore How Farmers Benefit From Our Platform</h1>
-                    <p>
-                        Join thousands of farmers who rely on our platform for valuable insights 
-                        into green farming and effective crop management strategies.
-                    </p>
-                    <p>
-                        Through our platform, farmers have gained knowledge to optimize their farming practices, 
-                        increase crop yields, and showcase their produce to a wider audience. 
-                    </p>
-                    <button>Explore Farmer Stories</button>
-                </div>
-    
-                <div class="container-right">
-                    <div class="card">
-                        <img src="images/JohnSmith.jpeg" alt="user"/>
-                        <div class="card-content">
-                            <span><i class="ri-double-quotes-l"></i></span>
-                            <div class="card-details">
-                                <p>
-                                    I am amazed by the wealth of information on this platform! 
-                                    As a farmer, I've learned so much about green farming practices that have truly transformed my crops. 
-                                    Thank you for empowering us!
-                                </p>
-                                <h4>- John Smith</h4>
-                            </div>
-                        </div>
-                    </div>
-    
-                    <div class="card">
-                        <img src="images/MichaelBrown.jpg" alt="user"/>
-                        <div class="card-content">
-                            <span><i class="ri-double-quotes-l"></i></span>
-                            <div class="card-details">
-                                <p>
-                                    I can't thank this platform enough for helping me market my produce effectively. 
-                                    The knowledge shared here has not only boosted my sales but also connected me with a broader audience. 
-                                    Truly invaluable!
-                                </p>
-                                <h4>- Michael Brown</h4>
-                            </div>
-                        </div>
-                    </div>
-    
-                    <div class="card">
-                        <img src="images/EmilyJohnson.jpg" alt="user"/>
-                        <div class="card-content">
-                            <span><i class="ri-double-quotes-l"></i></span>
-                            <div class="card-details">
-                                <p>
-                                    This website has been a game-changer for me! 
-                                    The insights on crop management have helped me increase my yields significantly. 
-                                    I highly recommend it to all farmers out there!
-                                </p>
-                                <h4>- Emily Johnson</h4>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="statistics-whole">
-            <div class="statistics-container">
-                <div class="counters">
-                    <div class="counter customer">
-                        <i class="fa-solid fa-user"></i>
-                        <h2 class="number"><span class="value" data-value="10">0</span>k+</h2>
-                        <p class="detail">Registered Farmers</p>
-                    </div>
-                    <div class="counter project">
-                        <i class="fa-solid fa-seedling"></i>
-                        <h2 class="number"><span class="value" data-value="40">0</span>%</h2>
-                        <p class="detail">Increase in Crop Yield</p>
-                    </div>
-                    <div class="counter employee">
-                        <i class="fa-solid fa-clock"></i>
-                        <h2 class="number"><span class="value" data-value="700">0</span>+</h2>
-                        <p class="detail">Working Hours</p>
-                    </div>
-                    <div class="counter award">
-                        <i class="fa-solid fa-star"></i>
-                        <h2 class="number"><span class="value" data-value="8000">0</span>+</h2>
-                        <p class="detail">5 Stars Received</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="faq-container">
-            <div class="faq-heading">
-                <h2>Frequently Asked Questions</h2>
-            </div>
-            <div class="accordion">
-                <div class="accordion-item">
-                    <button id="accordion-button-1" aria-expanded="false">
-                    <span class="accordion-title">How does the Greenery community forum work?</span>
-                    <span class="icon" aria-hidden="true"></span>
-                    </button>
-                    <div class="accordion-content">
-                    <p>
-                        Greenery fosters a vibrant online community where you can connect with experienced farmers and agricultural experts from all over.
-                        Ask questions, share knowledge, and gain valuable insights from seasoned professionals and fellow growers.  
-                        It's a platform designed to encourage collaborative learning and support within the agricultural community.
-                    </p>
-                    </div>
-                </div>
-                <div class="accordion-item">
-                    <button id="accordion-button-2" aria-expanded="false">
-                    <span class="accordion-title">Are the courses offered on Greenery free?</span>
-                    <span class="icon" aria-hidden="true"></span>
-                    </button>
-                    <div class="accordion-content">
-                    <p>
-                        We offer a variety of resources to suit your needs. You can access a wide range of free courses and informative tutorial videos without needing a subscription. 
-                        These resources provide a strong foundation for learning essential crop management practices. 
-                        Additionally, we offer premium courses that delve deeper into specialized topics.  
-                        For comprehensive access to our advanced curriculum, consider subscribing to our plan.
-                    </p>
-                    </div>
-                </div>
-                <div class="accordion-item">
-                    <button id="accordion-button-3" aria-expanded="false">
-                    <span class="accordion-title">What is Greenery and how can I use it to connect with farmers?</span>
-                    <span class="icon" aria-hidden="true"></span>
-                    </button>
-                    <div class="accordion-content">
-                    <p>
-                        Greenery is a user-friendly platform that connects you directly with farmers!  
-                        It serves as a marketplace where passionate growers can showcase their farm products, 
-                        including fresh crops and vegetables.  Each farmer profile provides contact information such as phone number, 
-                        email address, and even location details (if applicable), allowing you to easily connect and inquire 
-                        about their offerings. This empowers you to support local agriculture and source fresh, 
-                        high-quality produce directly from the farm.
-                    </p>
-                    </div>
-                </div>
-                <div class="accordion-item">
-                    <button id="accordion-button-4" aria-expanded="false">
-                    <span class="accordion-title">How often are new courses added?</span>
-                    <span class="icon" aria-hidden="true"></span>
-                    </button>
-                    <div class="accordion-content">
-                    <p>
-                        We are continuously expanding our course library on the Greenery Learning page. 
-                        Our dedicated team is committed to developing new and engaging content to address the evolving needs of our users. 
-                        You can expect to see fresh courses added to the platform regularly. 
-                        We recommend checking back frequently to stay updated on the latest additions.
-                    </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <script>
-            $(document).ready(function() {
-                var counters = $(".counters");
-                var countersPos = counters.offset().top;
-                var winHeight = $(window).height() - 20;
-                var animated = false;
-        
-                $(window).scroll(function() {
-                    if (!animated && $(this).scrollTop() + winHeight >= countersPos) {
-                        $('.value').each(function() {
-                            var $this = $(this);
-                            jQuery({ Counter: 0 }).animate({ Counter: $this.attr('data-value') }, {
-                                duration: 2000,
-                                easing: 'swing',
-                                step: function() {
-                                    $this.text(Math.ceil(this.Counter));
-                                }
-                            });
-                        });
-                        animated = true;
-                    }
-                });
-            });
-
-            const items = document.querySelectorAll('.accordion button');
-
-            function toggleAccordion() {
-                const itemToggle = this.getAttribute('aria-expanded');
-
-                for (i = 0; i < items.length; i++) {
-                    items[i].setAttribute('aria-expanded', 'false');
-                }
-
-                if (itemToggle == 'false') {
-                    this.setAttribute('aria-expanded', 'true');
-                }
-            }
-
-            items.forEach((item) => item.addEventListener('click', toggleAccordion));
-        </script>
-    </body>
-
-    <footer class="footer">
-        <div class="container">
-            <div class="row">
-                <div class="footer-col">
-                    <ul>
-                        <li><a href="#">about us</a></li>
-                        <li><a href="#">contact us</a></li>
-                        <li><a href="#">privacy policy</a></li>
-                        <li><a href="#">terms</a></li>
-                        <li><a href="#">FAQ</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <ul>
-                        <li><a href="#">report a problem</a></li>
-                        <li><a href="#">subscription</a></li>
-                        <li><a href="#">community</a></li>
-                        <li><a href="#">profile</a></li>
-                        <li><a href="#">explore courses</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <ul>
-                        <li><a href="#">promote on greeny</a></li>
-                        <li><a href="#">help and support</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>follow us</h4>
-                    <div class="social-links">
-                        <a href="#"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#"><i class="fab fa-twitter"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                    </div>
-                </div>
-            </div>
-        </div>
-   </footer>
-    <script src="mobile.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.14.7/dist/umd/popper.min.js"></script>
-    <script src="https://unpkg.com/flickity@2/dist/flickity.pkgd.min.js"></script>
-    <script src="https://kit.fontawesome.com/df016f215a.js" crossorigin="anonymous"></script>
+      </section>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+</body>
 </html>

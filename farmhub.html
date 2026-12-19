@@ -1,143 +1,51 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <title>Farm Hub</title>
-        <meta name="description" content="Green and Crop">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta property="og:title" content="Home">
-        <meta property="og:type" content="website">
-        <link rel="stylesheet" href="loggedInHomepage.css">
-        <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-        <link href="https://fonts.googleapis.com/css?family=Montserrat:500&display=swap" rel="stylesheet">
-        <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-        <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
-        <link rel="stylesheet" href="farmhub.css">
-    </head>
-
-    <body>
-        <div class="wrapper">
-            <nav class="nav">
-                <div class="nav-logo">
-                    <a class="logo" href="loggedInHomepage.html"><img src="images/Greenery.svg" alt="logo"></a>
-                </div>
-                <div class="nav-menu" id="navMenu">
-                    <ul>
-                        <li><a href="loggedInHomepage.html" class="link">Home</a></li>
-                        <li><a href="pricing.html" class="link">Pricing</a></li>
-                        <li><a href="Community.html" class="link">Community</a></li>
-                        <li><a href="learning/learning.html" class="link">Learning</a></li>
-                        <li><a href="hubdetail.html" class="link active">Farm Hub</a></li>
-                    </ul>
-                </div>
-                <div class="user-pic">
-                    <img src="images/myProfile.png"  onclick="toggleMenu()">
-                </div>
-
-                <div class="nav-menu-btn">
-                    <i class="bx bx-menu" onclick="myMenuFunction()"></i>
-                </div>
-
-                <div class="sub-menu-wrap" id="subMenu">
-                    <div class="sub-menu">
-                        <div class="user-info">
-                            <img src="images/myProfile.png">
-                            <h3>James Wong</h3>
-                        </div>
-                        <hr>
-                        <a href="settings.html" class="sub-menu-link">
-                            <img src="images/setting.png">
-                            <p>Settings & Privacy</p>
-                            <span>></span>
-                        </a>
-                        <a href="support.html" class="sub-menu-link">
-                            <img src="images/help.png">
-                            <p>Help & Support</p>
-                            <span>></span>
-                        </a>
-                        <a href="homepage.html" class="sub-menu-link">
-                            <img src="images/logout.png">
-                            <p>Logout</p>
-                            <span>></span>
-                        </a>
-                    </div>
-                </div> 
-            </nav>
-
-            <div class="farmhub-container">
-                <div class="header">
-                    <h2>Farm Hub</h2>
-                </div>
-
-                <div class="search-bar">
-                    <div class="search-icon">
-                        <img src="/images/search.png" alt="Search Icon">
-                    </div>
-                    <input type="text" id="searchInput" placeholder="search for anything">
-                </div>
-
-                <div class="header2">
-                    <h3>SALES OF THE DAY</h3>
-                </div>
-                <div id="itemContainer"></div>
-                <script src="search.js"></script>
-
-            </div>
-        </div>
-        <script>
-            let subMenu = document.getElementById("subMenu");
-
-            function toggleMenu(){
-                subMenu.classList.toggle("open-menu");
-            }
-
-            document.getElementById("submitButton").addEventListener("click", function() {
-                document.getElementById("analysisContainer").style.display = "flex"; 
-            });
-        </script>
-    </body>
-
-
-    <footer class="footer">
-        <div class="container">
-            <div class="row">
-                <div class="footer-col">
-                    <ul>
-                        <li><a href="#">about us</a></li>
-                        <li><a href="#">contact us</a></li>
-                        <li><a href="#">privacy policy</a></li>
-                        <li><a href="#">terms</a></li>
-                        <li><a href="#">FAQ</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <ul>
-                        <li><a href="support.html">report a problem</a></li>
-                        <li><a href="pricing.html">subscription</a></li>
-                        <li><a href="Community.html">community</a></li>
-                        <li><a href="settings.html">profile</a></li>
-                        <li><a href="learning/learning.html">explore courses</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <ul>
-                        <li><a href="#">promote on greeny</a></li>
-                        <li><a href="support.html">help and support</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>follow us</h4>
-                    <div class="social-links">
-                        <a href="#"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#"><i class="fab fa-twitter"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                    </div>
-                </div>
-            </div>
-        </div>
-   </footer>
-
-    <script type="text/javascript" src="mobile.js"></script>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Farm Hub · Greenery</title>
+  <link rel="icon" href="images/favicon.svg">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="farmhub.css">
+  <script defer src="app.js"></script>
+  <script defer src="search.js"></script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="wrap">
+    <p class="eyebrow">Produce market</p>
+    <h1>Farm Hub</h1>
+    <p class="muted">Compare sample prices in Malaysia and post a local buy or sell offer.</p>
+    <div class="market-tools">
+      <input type="search" id="searchInput" aria-label="Search produce or location" placeholder="Search produce or location">
+      <div id="filters" role="group" aria-label="Filter produce">
+        <button type="button" value="all" aria-pressed="true">All</button>
+        <button type="button" value="sales" aria-pressed="false">On sale</button>
+        <button type="button" value="new" aria-pressed="false">New</button>
+        <button type="button" value="saved" aria-pressed="false">Saved</button>
+      </div>
+    </div>
+    <p id="results" role="status" class="muted">Loading produce…</p>
+    <section id="itemContainer" aria-label="Produce"></section>
+    <template id="produceCard">
+      <article class="produce card">
+        <a>
+          <img alt="">
+          <div class="produce-copy">
+            <h2></h2>
+            <p class="muted"></p>
+            <strong></strong>
+          </div>
+          <div class="market-tags"></div>
+        </a>
+        <button class="bookmark" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 3h12v18l-6-4-6 4V3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </article>
+    </template>
+  </main>
+  <footer id="site-footer"></footer>
+</body>
 </html>

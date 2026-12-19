@@ -1,37 +1,42 @@
 [
     {
+        "id": "cabbage",
         "name": "Fuji Cabbage",
         "tag": "sales",
         "location": "Tanjung Ru, Kedah.",
         "price": "RM5 per kg",
-        "image": "/images/cabbage.jpg"
+        "image": "images/cabbage.jpg"
     },
     {
+        "id": "ginger",
         "name": "Local Ginger",
         "tag": "sales",
         "location": "Ladang Epah, Johor.",
         "price": "RM3 per kg",
-        "image": "/images/ginger.jpeg"
+        "image": "images/ginger.jpeg"
     },
     {
-        "name": "Brocolli",
+        "id": "broccoli",
+        "name": "Broccoli",
         "tag": "new",
         "location": "Taman Berjaya, Pulau Pinang.",
         "price": "RM6 per kg",
-        "image": "/images/brocolli.jpg"
+        "image": "images/brocolli.jpg"
     },
     {
+        "id": "carrot",
         "name": "Fuji Carrot",
-        "tag": " ",
+        "tag": "",
         "location": "Tanjung Ru, Kedah.",
         "price": "RM3 per kg",
-        "image": "/images/carrot.jpg"
+        "image": "images/carrot.jpg"
     },
     {
+        "id": "corn",
         "name": "Crystal Corn",
         "tag": "sales,new",
         "location": "Ladang Merah, Selangor.",
         "price": "RM2.50 per kg",
-        "image": "/images/corn.jpg"
+        "image": "images/corn.jpg"
     }
 ]

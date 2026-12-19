@@ -1,347 +1,64 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Learning</title>
-    <meta name="description" content="Green and Crop">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta property="og:title" content="Learning">
-    <meta property="og:type" content="website">
-    <link href="https://fonts.googleapis.com/css?family=Montserrat:500&display=swap" rel="stylesheet">
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-    <link rel="stylesheet" type="text/css"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
-    <link rel="stylesheet" href="https://unpkg.com/flickity@2/dist/flickity.min.css">
-    <link rel="stylesheet" type="text/css"
-        href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css">
-    <link rel="stylesheet" type="text/css"
-        href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.min.css">
-
-    <!-- Style CSS -->
-    <link rel="stylesheet" href="learning.css">
-
-    <!-- Glider CSS -->
-    <link rel="stylesheet" href="glider.min.css">
-    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learning Hub · Greenery</title>
+  <link rel="icon" href="../images/favicon.svg">
+  <link rel="stylesheet" href="../app.css">
+  <link rel="stylesheet" href="learning.css">
+  <script defer src="../app.js"></script>
+  <script defer src="script.js"></script>
 </head>
-
 <body>
-    <div class="wrapper">
-        <nav class="nav">
-            <div class="nav-logo">
-                <a class="logo" href="loggedInHomepage.html"><img src="../images/Greenery.svg" alt="logo"></a>
-            </div>
-            <div class="nav-menu" id="navMenu">
-                <ul>
-                    <li><a href="../loggedInHomepage.html" class="link">Home</a></li>
-                    <li><a href="../pricing.html" class="link">Pricing</a></li>
-                    <li><a href="../Community.html" class="link">Community</a></li>
-                    <li><a href="learning/learning.html" class="link active">Learning</a></li>
-                    <li><a href="../farmhub.html" class="link">Farm Hub</a></li>
-                </ul>
-            </div>
-            <div class="user-pic">
-                <img src="../images/myProfile.png"  onclick="toggleMenu()">
-            </div>
-
-            <div class="nav-menu-btn">
-                <i class="bx bx-menu" onclick="myMenuFunction()"></i>
-            </div>
-
-            <div class="sub-menu-wrap" id="subMenu">
-                <div class="sub-menu">
-                    <div class="user-info">
-                        <img src="../images/myProfile.png">
-                        <h3>James Wong</h3>
-                    </div>
-                    <hr>
-                    <a href="../settings.html" class="sub-menu-link">
-                        <img src="../images/setting.png">
-                        <p>Settings & Privacy</p>
-                        <span>></span>
-                    </a>
-                    <a href="../support.html" class="sub-menu-link">
-                        <img src="../images/help.png">
-                        <p>Help & Support</p>
-                        <span>></span>
-                    </a>
-                    <a href="../homepage.html" class="sub-menu-link">
-                        <img src="../images/logout.png">
-                        <p>Logout</p>
-                        <span>></span>
-                    </a>
-                </div>
-            </div> 
-        </nav>
-        <div class="content-container">
-            <section class="content">
-                <div class="content-text">
-                    <h1 class="animate"><b>Learning Hub</b></h1>
-                    <h3 class="animate">Green and Crops Management</h3>
-                    <p class="animate">Transform agriculture with cutting-edge technologies and<br>
-                        eco-friendly methods. Elevate your skills in crop management <br>
-                        for a brighter, greener future. Begin your journey now!</p>
-                    <a href="#ct1" class="content-button1 animate"> Get Started</a>
-                </div>
-                <div class="content-img">
-                    <img src="images/crop_management.jpg">
-                </div>
-            </section>
-        </div>
+  <header id="site-header"></header>
+  <main class="wrap">
+    <div class="learning-intro">
+      <div>
+        <p class="eyebrow">Learning Hub</p>
+        <h1>Crop management courses</h1>
+        <p class="muted">Pick a course to begin. Your progress stays in this browser.</p>
+      </div>
+      <a class="btn secondary" href="#vid">Quick tutorials ↓</a>
     </div>
-
-    <!-- courses section -->
-    <section class="course" id="ct1" style="max-width: 100%; margin: 0 auto;">
-        <div class="course-heading">
-            <h2>Courses</h2>
-        </div>
-        <div class="slider-btns">
-            <button aria-label="Previous" class="glider-prev">«</button>
-            <button aria-label="Next" class="glider-next">»</button>
-        </div>
-        <div class="glider-contain">
-            <div class="glider">
-                <div class="course-box">
-                    <img src="images/crops.jpg" alt="Crops and a drone">
-                    <h3>Fundamentals of Crop Management</h3>
-                    <p>
-                        Unlock the secrets of successful crop cultivation with these fundamentals.
-                        From soil preparation to harvest, this course covers it all !
-                    </p>
-                    <div style="margin-top:1vh;">
-                        <a href="course1.html"><button class="enroll-now" style="margin-top:15px">Enroll Now</button></a>
-                    </div>
-                </div>
-
-                <div class="course-box">
-                    <img src="images/pest_management.jpg" alt="A person spreads pesticide">
-                    <h3>Advanced Pest Control Techniques</h3>
-                    <p>
-                        Learn effective strategies to protect your crops from pests and diseases. Our
-                        experts will guide you through advanced pest control techniques for healthier yields.
-                    </p>
-                    <div style="margin-top: 1vh;">
-                        <button class="enroll-now" style="margin-top:15px">Enroll Now</button>
-                    </div>
-                </div>
-
-
-                <div class="course-box">
-                    <img src="images/sustainable_agriculture.jpg" alt="Crop rotation">
-                    <h3>Sustainable Agriculture Practices</h3>
-                    <p>
-                        Discover sustainable and eco-friendly approaches to crop cultivation. This course emphasizes
-                        practices that prioritize environmental conservation while ensuring robust harvests.
-                    </p>
-                    <div style="margin-top: 1vh;">
-                        <button class="enroll-now" style="margin-top:15px">Enroll Now</button>
-                    </div>
-                </div>
-
-
-
-                <div class="course-box">
-                    <img src="images/precision_agriculture.jpg" alt="Precision Agriculture">
-                    <h3>Precision Agriculture</h3>
-                    <p>
-                        Stay ahead of the curve by mastering precision agriculture. Explore the latest
-                        technologies and how to integrate them into your cultivation practices.
-                    </p>
-                    <div style="margin-top: 1vh;">
-                        <button class="enroll-now" style="margin-top:15px">Enroll Now</button>
-                    </div>
-                </div>
-
-
-                <div class="course-box">
-                    <img src="images/efficient_crop.jpg" alt="Efficient Crop Production">
-                    <h3>Efficient Crop Production Strategies</h3>
-                    <p>
-                        Dive into streamlined crop production methods. Learn how to maximize yield while minimizing
-                        resources. Gain practical insights to enhance farming efficiency.
-                    </p>
-                    <div style="margin-top: 1vh;">
-                        <button class="enroll-now" style="margin-top:15px">Enroll Now</button>
-                    </div>
-                </div>
-
-                <div class="course-box">
-                    <img src="images/crop_sensor.jpg" alt="Crop Sensor">
-                    <h3>Crop Sensor Mastery</h3>
-                    <p>
-                        Master crop yield optimization with sensor tech. Decode real-time data, fine-tune resource
-                        management, and boost productivity for smarter farming.
-                    </p>
-                    <div style="margin-top: 1vh;">
-                        <button class="enroll-now" style="margin-top:15px">Enroll Now</button>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <noscript>Enable JavaScript to open the courses. The quick tutorials below work without it.</noscript>
+    <div class="course-grid" id="ct1"></div>
+    <section id="vid" class="tutorials" aria-labelledby="tutorial-heading">
+      <h2 id="tutorial-heading">Quick tutorials</h2>
+      <details>
+        <summary>Check a smart irrigation schedule</summary>
+        <ol>
+          <li>Choose one irrigation zone. Note its last run time and any recent rain.</li>
+          <li>Compare the sensor reading with the soil at root depth, both near a dripper and between drippers.</li>
+          <li>If the readings disagree, check placement and inspect the emitters before changing the schedule. Repeat the check after the next run.</li>
+        </ol>
+      </details>
+      <details>
+        <summary>Prepare a planting bed</summary>
+        <ol>
+          <li>Mark paths so you can reach the bed without walking on it. Remove weeds and large debris.</li>
+          <li>Squeeze a handful of soil. If it smears into a sticky lump, let it dry further before working it.</li>
+          <li>Loosen compacted spots, rake the surface level and use the seed packet to mark rows and planting depths.</li>
+        </ol>
+      </details>
+      <details>
+        <summary>Start a pest scouting log</summary>
+        <ol>
+          <li>Pick five plants across the bed and mark their locations on a sketch.</li>
+          <li>Inspect the upper and lower leaf surfaces. Record the date, number of damaged plants and insects you can identify.</li>
+          <li>Repeat at the same locations. Distinguish new damage from old marks by comparing photos.</li>
+        </ol>
+      </details>
+      <details>
+        <summary>Sketch a crop rotation</summary>
+        <ol>
+          <li>Draw each bed and label it with the previous crop and its plant family.</li>
+          <li>Group the next crops by family. Tomatoes and peppers belong to the same family, so swapping them keeps that family in the same bed.</li>
+          <li>Where growing conditions allow, move each family to a different bed. Save the sketch with the season and year.</li>
+        </ol>
+      </details>
     </section>
-
-    <!-- videos section -->
-    <section class="video" id="vid">
-        <div class="video-heading">
-            <h2>Video Tutorials</h2>
-        </div>
-
-        <center>
-            <div class="cardbox">
-                <div class="card">
-                    <div class="part">
-                        <img src="images/smart_irrigation2.jpg">
-                        <!--AI Powered Automated Irrigation Systems -->
-                        <iframe src="https://www.youtube.com/embed/BwZMJmX3SDw" frameborder="0"
-                            allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
-                            allowfullscreen></iframe>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="part">
-                        <img src="images/soil_preparation.jpg">
-                        <!-- Soil Preparation -->
-                        <iframe src="https://www.youtube.com/embed/8ulpy_GFLDk" frameborder="0"
-                            allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
-                            allowfullscreen></iframe>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="part">
-                        <img src="images/integrated_pest_management.jpg">
-                        <!--Integrated Pest Management -->
-                        <iframe src="https://www.youtube.com/embed/_R0My-2ag94" frameborder="0"
-                            allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
-                            allowfullscreen></iframe>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="part">
-                        <img src="images/crop_rotation.jpg">
-                        <!--Crop Rotation -->
-                        <iframe src="https://www.youtube.com/embed/XeNA6XdMoF8" frameborder="0"
-                            allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
-                            allowfullscreen></iframe>
-                    </div>
-                </div>
-            </div>
-        </center>
-        <br><br>
-        <script>
-            let subMenu = document.getElementById("subMenu");
-
-            function toggleMenu(){
-                subMenu.classList.toggle("open-menu");
-            }
-
-            document.getElementById("submitButton").addEventListener("click", function() {
-                document.getElementById("analysisContainer").style.display = "flex"; 
-            });
-        </script>
+  </main>
+  <footer id="site-footer"></footer>
 </body>
-
-<footer class="footer">
-    <div class="container">
-        <div class="row">
-            <div class="footer-col">
-                <ul>
-                    <li><a href="#">about us</a></li>
-                    <li><a href="#">contact us</a></li>
-                    <li><a href="#">privacy policy</a></li>
-                    <li><a href="#">terms</a></li>
-                    <li><a href="#">FAQ</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <ul>
-                    <li><a href="#">report a problem</a></li>
-                    <li><a href="#">subscription</a></li>
-                    <li><a href="#">community</a></li>
-                    <li><a href="#">profile</a></li>
-                    <li><a href="#">explore courses</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <ul>
-                    <li><a href="#">promote on greenery</a></li>
-                    <li><a href="#">help and support</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>follow us</h4>
-                <div class="social-links">
-                    <a href="#"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#"><i class="fab fa-twitter"></i></a>
-                    <a href="#"><i class="fab fa-instagram"></i></a>
-                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                </div>
-            </div>
-        </div>
-    </div>
-</footer>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/popper.js@1.14.7/dist/umd/popper.min.js"></script>
-<script src="https://unpkg.com/flickity@2/dist/flickity.pkgd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
-<script src="script.js"></script>
-<script src="glider.min.js"></script>
-
-<!-- Script-->
-<script>
-    new Glider(document.querySelector('.glider'), {
-        slidesToScroll: 1,
-        slidesToShow: 3,
-        draggable: true,
-        dots: '.dots',
-        arrows: {
-            prev: '.glider-prev',
-            next: '.glider-next'
-        },
-        responsive: [
-            {
-                // screens greater than >= 775px
-                breakpoint: 1200,
-                settings: {
-                    // Set to `auto` and provide item width to adjust to viewport
-                    slidesToShow: 4,
-                    slidesToScroll: 2,
-
-                }
-            }, {
-                // screens greater than >= 1024px
-                breakpoint: 900,
-                settings: {
-                    slidesToShow: 3,
-                    slidesToScroll: 1,
-                }
-            }, {
-                // screens greater than >= 1024px
-                breakpoint: 640,
-                settings: {
-                    slidesToShow: 2,
-                    slidesToScroll: 1,
-                }
-            }, {
-                // screens greater than >= 1024px
-                breakpoint: 304,
-                settings: {
-                    slidesToShow: 1.5,
-                    slidesToScroll: 1,
-                }
-            }, {
-                // screens greater than >= 1024px
-                breakpoint: 0,
-                settings: {
-                    slidesToShow: 3,
-                    slidesToScroll: 1,
-                }
-            }
-        ]
-
-    });
-</script>
-
 </html>

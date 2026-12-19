@@ -1,285 +1,86 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <title>Login to account</title>
-        <meta name="description" content="Green and Crop">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta property="og:title" content="Home">
-        <meta property="og:type" content="website">
-        <link rel="stylesheet" href="loggedInHomepage.css">
-        <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-        <link href="https://fonts.googleapis.com/css?family=Montserrat:500&display=swap" rel="stylesheet">
-        <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-        <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
-        <link rel="stylesheet" href="community.css">
-    </head>
-
-    <body>
-        <div class="wrapper">
-            <nav class="nav">
-                <div class="nav-logo">
-                    <a class="logo" href="loggedInHomepage.html"><img src="images/Greenery.svg" alt="logo"></a>
-                </div>
-                <div class="nav-menu" id="navMenu">
-                    <ul>
-                        <li><a href="loggedInHomepage.html" class="link">Home</a></li>
-                        <li><a href="pricing.html" class="link">Pricing</a></li>
-                        <li><a href="Community.html" class="link active">Community</a></li>
-                        <li><a href="learning/learning.html" class="link">Learning</a></li>
-                        <li><a href="hubdetail.html" class="link">Farm Hub</a></li>
-                    </ul>
-                </div>
-                <div class="user-pic">
-                    <img src="images/myProfile.png"  onclick="toggleMenu()">
-                </div>
-
-                <div class="nav-menu-btn">
-                    <i class="bx bx-menu" onclick="myMenuFunction()"></i>
-                </div>
-
-                <div class="sub-menu-wrap" id="subMenu">
-                    <div class="sub-menu">
-                        <div class="user-info">
-                            <img src="images/myProfile.png">
-                            <h3>James Wong</h3>
-                        </div>
-                        <hr>
-                        <a href="settings.html" class="sub-menu-link">
-                            <img src="images/setting.png">
-                            <p>Settings & Privacy</p>
-                            <span>></span>
-                        </a>
-                        <a href="support.html" class="sub-menu-link">
-                            <img src="images/help.png">
-                            <p>Help & Support</p>
-                            <span>></span>
-                        </a>
-                        <a href="homepage.html" class="sub-menu-link">
-                            <img src="images/logout.png">
-                            <p>Logout</p>
-                            <span>></span>
-                        </a>
-                    </div>
-                </div> 
-            </nav>
-             
-
-            <div class="container">
-                <div class="header">
-                    <h2>What's New</h2>
-                </div>
-
-                <div class="slideshow-container">
-                    <div class="mySlides fade">
-                        <img src="./images/news1.jpg" style="width:60%">
-                    </div>
-                
-                    <div class="mySlides fade">
-                        <img src="./images/news2.jpeg" style="width:60%">
-                    </div>
-                
-                    <div class="mySlides fade">
-                        <img src="./images/news3.jpeg" style="width:60%">
-                    </div>
-                </div>
-
-                <div class="header">
-                    <h2>Recommended for You</h2>
-                </div>
-
-                <div class="container2">
-                    <div class="box2">
-                        <div class="user-info2">
-                            <img class="user-photo2" src="./images/user.jpg" alt="User 1">
-                            <span>GreenThumbGuru</span>
-                        </div>
-                        <img class="post-img2" src="./images/post1.png" alt="Post 1">
-                        <div class="caption2">
-                            <p>Sustainable Agriculture: Enhancing </p>
-                            while preserving the environment. Join us to explore eco-friendly practices for modern plantations.</p>
-                        </div>
-                        <div class="like-dislike2">
-                            <img id="likeBtn1" src="./images/like.png" alt="Like" onclick="document.getElementById('likeBtn1').src='./images/liked.png'">
-                            <img id="dislikeBtn1" src="./images/dislike.png" alt="Dislike" onclick="document.getElementById('dislikeBtn1').src='./images/disliked.png'">
-                            <img src="./images/comment.png" alt="Comment">
-                        </div>
-                    </div>
-                    <div class="box2">
-                        <div class="user-info2">
-                            <img class="user-photo2" src="./images/user.jpg" alt="User 1">
-                            <span>GreenAgriChampion</span>
-                        </div>
-                        <img class="post-img2" src="./images/post1.png" alt="Post 1">
-                        <div class="caption2">
-                            <p>Eco-Friendly Farming Methods: Discover</p>
-                             sustainable approaches to maximize agricultural productivity while prioritizing environmental conservation. Let's cultivate a greener future together! </p>
-                        </div>
-                        <div class="like-dislike2">
-                            <img id="likeBtn1" src="./images/like.png" alt="Like" onclick="document.getElementById('likeBtn1').src='./images/liked.png'">
-                            <img id="dislikeBtn1" src="./images/dislike.png" alt="Dislike" onclick="document.getElementById('dislikeBtn1').src='./images/disliked.png'">
-                            <img src="./images/comment.png" alt="Comment">
-                        </div>
-                    </div>
-                    <div class="box2">
-                        <div class="user-info2">
-                            <img class="user-photo2" src="./images/user.jpg" alt="User 1">
-                            <span>EarthHarvestPro</span>
-                        </div>
-                        <img class="post-img2" src="./images/image2.jpeg" alt="Post 1">
-                        <div class="caption2">
-                            <p>Discussion: Sustainable Farming Solutions: Join the</p>
-                            conversation on implementing eco-conscious techniques to boost yields and protect natural resources. Together, we can nurture the Earth and our crops. </p>
-                        </div>
-                        <div class="like-dislike2">
-                            <img id="likeBtn1" src="./images/like.png" alt="Like" onclick="document.getElementById('likeBtn1').src='./images/liked.png'">
-                            <img id="dislikeBtn1" src="./images/dislike.png" alt="Dislike" onclick="document.getElementById('dislikeBtn1').src='./images/disliked.png'">
-                            <img src="./images/comment.png" alt="Comment">
-                        </div>
-                    </div>
-                    <div class="box2">
-                        <div class="user-info2">
-                            <img class="user-photo2" src="./images/user.jpg" alt="User 1">
-                            <span>AgriEcoInnovator</span>
-                        </div>
-                        <img class="post-img2" src="./images/image3.jpg" alt="Post 1">
-                        <div class="caption2">
-                            <p>Discussion: Innovations in Sustainable Agriculture: </p>
-                            Explore cutting-edge technologies and strategies to promote eco-friendly practices in plantation farming. Let's pioneer a greener revolution in agriculture! </p>
-                        </div>
-                        <div class="like-dislike2">
-                            <img id="likeBtn1" src="./images/like.png" alt="Like" onclick="document.getElementById('likeBtn1').src='./images/liked.png'">
-                            <img id="dislikeBtn1" src="./images/dislike.png" alt="Dislike" onclick="document.getElementById('dislikeBtn1').src='./images/disliked.png'">
-                            <img src="./images/comment.png" alt="Comment">
-                        </div>
-                    </div>
-                    <div class="box2">
-                        <div class="user-info2">
-                            <img class="user-photo2" src="./images/user.jpg" alt="User 1">
-                            <span>EcoFarmEnthusiast</span>
-                        </div>
-                        <img class="post-img2" src="./images/image4.jpeg" alt="Post 1">
-                        <div class="caption2">
-                            <p>Discussion: Sustainable Plantation Farming: Dive </p>
-                            into discussions on regenerative agriculture, organic practices, and biodiversity conservation for a healthier planet and more resilient farms. Join us in cultivating sustainability! </p>
-                        </div>
-                        <div class="like-dislike2">
-                            <img id="likeBtn1" src="./images/like.png" alt="Like" onclick="document.getElementById('likeBtn1').src='./images/liked.png'">
-                            <img id="dislikeBtn1" src="./images/dislike.png" alt="Dislike" onclick="document.getElementById('dislikeBtn1').src='./images/disliked.png'">
-                            <img src="./images/comment.png" alt="Comment">
-                        </div>
-                    </div>
-                    <div class="box2">
-                        <div class="user-info2">
-                            <img class="user-photo2" src="./images/user.jpg" alt="User 1">
-                            <span>PlanetFriendlyFarmer</span>
-                        </div>
-                        <img class="post-img2" src="./images/image5.png" alt="Post 1">
-                        <div class="caption2">
-                            <p>Discussion: Sustainable Agriculture Techniques:  </p>
-                            Engage in conversations on agroecology, permaculture, and agroforestry for sustainable food production and ecosystem restoration. Let's cultivate harmony between agriculture and nature! </p>
-                        </div>
-                        <div class="like-dislike2">
-                            <img id="likeBtn1" src="./images/like.png" alt="Like" onclick="document.getElementById('likeBtn1').src='./images/liked.png'">
-                            <img id="dislikeBtn1" src="./images/dislike.png" alt="Dislike" onclick="document.getElementById('dislikeBtn1').src='./images/disliked.png'">
-                            <img src="./images/comment.png" alt="Comment">
-                        </div>
-                    </div>
-                </div>
-
-                
-
-                <div class="header">
-                    <h2>Discussion</h2>
-                    <div class="search-container">
-                        <img src="./images/search.png" alt="Search" class="search-icon">
-                        <input type="text" id="searchBar" class="search-input" placeholder="Search">
-                    </div>
-                </div>
-
-                <div class="discussion">
-
-                </div>
-
-                <script src="discussion.js"></script>
-            </div>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Community · Greenery</title>
+  <link rel="icon" href="images/favicon.svg">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="community.css">
+  <script defer src="app.js"></script>
+  <script defer src="discussion.js"></script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="wrap">
+    <p class="eyebrow">Grow together</p>
+    <h1>Community</h1>
+    <p class="muted">Explore sample discussions. Your posts, replies and reactions stay in this browser.</p>
+    <div class="forum">
+      <aside>
+        <form id="postForm" class="card">
+          <h2>Start a discussion</h2>
+          <label>Message
+            <textarea rows="4" maxlength="1000" required name="message" placeholder="What’s happening on your farm?"></textarea>
+          </label>
+          <label>Topic
+            <select name="topic">
+              <option>Question</option>
+              <option>Growing tips</option>
+              <option>Promotion</option>
+              <option>Farm update</option>
+            </select>
+          </label>
+          <button class="btn">Post</button>
+        </form>
+        <section class="card archive">
+          <h2>From the archive</h2>
+          <a href="images/news1.jpg" id="archiveLink">
+            <img src="images/news1.jpg" alt="Farming news poster, full size">
+          </a>
+          <div class="archive-tools">
+            <button type="button" aria-label="Previous poster">←</button>
+            <span class="muted" role="status">1 of 3</span>
+            <button type="button" aria-label="Next poster">→</button>
+          </div>
+        </section>
+      </aside>
+      <section aria-label="Discussions">
+        <div class="forum-tools">
+          <input type="search" id="searchBar" placeholder="Search posts, people or topics" aria-label="Search posts, people or topics">
+          <select id="feedFilter" aria-label="Show posts">
+            <option value="all">All posts</option>
+            <option value="mine">My posts</option>
+            <option value="recommended">Recommended</option>
+          </select>
         </div>
-        <script>
-            let subMenu = document.getElementById("subMenu");
-
-            function toggleMenu(){
-                subMenu.classList.toggle("open-menu");
-            }
-
-            document.getElementById("submitButton").addEventListener("click", function() {
-                document.getElementById("analysisContainer").style.display = "flex"; 
-            });
-        </script>
-    </body>
-
-    </head>
-
-
-    <script>
-        var slideIndex = 0;
-        showSlides(); 
-
-    function showSlides() {
-    var i;
-    var slides = document.getElementsByClassName("mySlides");
-    for (i = 0; i < slides.length; i++) {
-        slides[i].style.display = "none";
-    }
-    slideIndex++;
-    if (slideIndex > slides.length) {slideIndex = 1}
-    slides[slideIndex-1].style.display = "block";
-    setTimeout(showSlides, 5000); // Change image every 2 seconds
-}
-
-    </script>
-    
-   
-
-    <footer class="footer">
-        <div class="container">
-            <div class="row">
-                <div class="footer-col">
-                    <ul>
-                        <li><a href="#">about us</a></li>
-                        <li><a href="#">contact us</a></li>
-                        <li><a href="#">privacy policy</a></li>
-                        <li><a href="#">terms</a></li>
-                        <li><a href="#">FAQ</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <ul>
-                        <li><a href="#">report a problem</a></li>
-                        <li><a href="#">subscription</a></li>
-                        <li><a href="#">community</a></li>
-                        <li><a href="#">profile</a></li>
-                        <li><a href="#">explore courses</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <ul>
-                        <li><a href="#">promote on greeny</a></li>
-                        <li><a href="#">help and support</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>follow us</h4>
-                    <div class="social-links">
-                        <a href="#"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#"><i class="fab fa-twitter"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                    </div>
-                </div>
-            </div>
+        <p class="muted" role="status" id="postCount">Loading discussions…</p>
+        <div id="discussions"></div>
+      </section>
+    </div>
+    <template id="thread">
+      <article class="card thread">
+        <div class="byline">
+          <span class="initial" aria-hidden="true"></span>
+          <h2></h2>
+          <span class="topic"></span>
         </div>
-   </footer>
-
-    <script type="text/javascript" src="mobile.js"></script>
+        <p class="message"></p>
+        <div class="thread-actions">
+          <button value="like" aria-pressed="false">Like</button>
+          <button value="dislike" aria-pressed="false">Dislike</button>
+          <button class="comment" aria-expanded="false">Comment</button>
+        </div>
+        <div class="replies" hidden>
+          <div class="reply-list"></div>
+          <form>
+            <textarea required maxlength="500" name="message" aria-label="Your reply" placeholder="Write a reply…" rows="2"></textarea>
+            <button class="btn">Reply</button>
+          </form>
+        </div>
+      </article>
+    </template>
+  </main>
+  <footer id="site-footer"></footer>
+</body>
 </html>

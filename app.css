@@ -1,0 +1,74 @@
+:root {
+  --ink:#172f25; --green:#216244; --muted:#55665d; --line:#dce4db;
+  --paper:#f7f9f4; --lime:#dcf58a;
+  font:16px/1.55 "Segoe UI", system-ui, sans-serif;
+  color:var(--ink); background:var(--paper); accent-color:var(--green);
+}
+* { box-sizing:border-box }
+body { margin:0; min-height:100vh; display:flex; flex-direction:column }
+main { flex:1 }
+a { color:var(--green); text-underline-offset:4px }
+a:hover { text-decoration-thickness:2px }
+h1,h2,h3,p { margin:0 0 .7em }
+h1,h2,h3 { line-height:1.12; letter-spacing:-.035em }
+h1 { font-size:clamp(2.15rem,4vw,3.4rem); margin-bottom:.32em }
+h2 { font-size:clamp(1.45rem,2.4vw,1.9rem) }
+h3 { font-size:1.25rem }
+img { max-width:100% }
+button,input,textarea,select { color:inherit; font:inherit; min-width:0 }
+button,summary,select { cursor:pointer }
+button { background:none; border:0; padding:0 }
+button:disabled { cursor:wait; opacity:.65 }
+label { font-weight:600; display:block }
+input:not([type=checkbox],[type=radio]),textarea,select {
+  display:block; width:100%; border:1px solid #bccdbf; border-radius:10px; background:white;
+  padding:11px 14px; font-weight:400; margin-top:5px;
+}
+textarea { resize:vertical }
+:focus-visible { outline:3px solid #2670bd; outline-offset:3px }
+[hidden] { display:none !important }
+.wrap, .site-bar { width:min(1160px,92%); margin-inline:auto }
+.wrap { padding-block:clamp(28px,4vw,54px) 72px }
+.card { background:white; border-radius:18px; border:1px solid var(--line); padding:24px }
+.btn {
+  display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:46px;
+  padding:10px 21px; color:#fff; background:var(--green); border-radius:30px;
+  font-size:.96rem; line-height:1.4; font-weight:650; text-decoration:none; border:1px solid transparent;
+}
+.btn:hover { background:#153f2c }
+.btn.secondary { background:white; color:var(--green); border-color:#abc1b2 }
+.btn.secondary:hover { background:#edf4eb }
+.eyebrow { font-size:.76rem; letter-spacing:.15em; text-transform:uppercase; font-weight:750; color:var(--green) }
+.muted { color:var(--muted) }
+#site-header { background:white; border-bottom:1px solid var(--line); position:relative; z-index:5 }
+.site-bar { display:flex; align-items:center; justify-content:space-between; min-height:80px; gap:18px }
+.site-bar a { text-decoration:none; color:inherit }
+.site-bar .brand { display:inline-flex; align-items:center; gap:8px; color:#174b30; font-size:1.65rem; letter-spacing:-.055em; font-weight:750 }
+#site-nav { display:flex; align-items:center; gap:clamp(16px,2.3vw,36px); font-size:.95rem; font-weight:550 }
+#site-nav a { padding-block:9px; border-bottom:2px solid transparent }
+#site-nav a:hover,#site-nav [aria-current] { border-color:var(--green); color:var(--green) }
+.profile-link { display:flex; align-items:center; font-weight:600; font-size:.9rem; gap:8px }
+.avatar { display:grid; place-items:center; border-radius:50%; width:37px; height:37px; background:#e2efda; color:#265d3b }
+.profile-name { max-width:115px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+#menu-toggle,.mobile-help { display:none }
+.skip { position:absolute; left:10px; top:-100px; background:white; padding:12px; z-index:10 }
+.skip:focus { top:10px }
+#site-footer { background:#eaf0e6; color:#415848; font-size:.9rem }
+#site-footer .site-bar { padding-block:28px; flex-wrap:wrap; gap:16px 26px }
+#site-footer .brand { font-size:1.3rem }
+#site-footer span { margin-right:auto }
+#site-footer a:hover { text-decoration:underline }
+.site-status:not(:empty) { background:var(--ink); color:white; position:fixed; bottom:20px; left:50%; transform:translateX(-50%); width:max-content; max-width:92vw; border-radius:14px; padding:15px 22px; z-index:15 }
+@media(max-width:1000px) {
+  .profile-name,.profile-link svg { display:none }
+}
+@media(max-width:840px) {
+  .site-bar { min-height:68px; gap:12px }
+  #site-nav { display:none; position:absolute; inset:100% 0 auto; background:white; padding:12px 4% 24px; box-shadow:0 15px 18px #10241118; max-height:75vh; overflow:auto }
+  #site-header.open #site-nav { display:grid; gap:3px }
+  .mobile-help { display:block }
+  #menu-toggle { display:grid; place-items:center; width:42px; height:44px }
+  .profile-link { margin-left:auto }
+  #site-footer span { flex-basis:100% }
+  .card { padding:18px }
+}
