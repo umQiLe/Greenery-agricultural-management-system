@@ -14,10 +14,10 @@
   <main class="wrap">
     <p class="eyebrow">Settings</p>
     <h1>Your profile</h1>
-    <p class="muted">This shared demo stores changes in this browser. Use sample details on shared devices.</p>
+    <p class="muted" id="profile-info"></p>
     <div class="settings-grid">
       <form class="card profile-form" id="profile-form">
-        <noscript>Enable JavaScript to save your profile in this browser.</noscript>
+        <noscript>Enable JavaScript to save your profile.</noscript>
         <label for="display-name">Display name</label>
         <input id="display-name" name="name" maxlength="50" required autocomplete="off" aria-describedby="name-note">
         <small class="muted" id="name-note">This name appears on new community posts.</small>
@@ -41,11 +41,16 @@
       </form>
       <aside class="settings-summary">
         <section class="card">
-          <p class="eyebrow">Demo plan</p>
+          <p class="eyebrow">Plan preference</p>
           <h2 id="plan-name"></h2>
           <a href="pricing.html">Compare plans</a>
         </section>
-        <section class="card">
+        <section class="card" id="account-management" hidden>
+          <h2>Account</h2>
+          <p class="muted">Manage your Greenery account in your workspace.</p>
+          <a href="workspace.html">Manage account</a>
+        </section>
+        <section class="card" id="demo-management" hidden>
           <h2>Reset demo</h2>
           <p class="muted">Remove all Greenery demo data from this browser, including your profile, plan, offers, posts, learning progress and support draft. Other open demo tabs will reload and lose unsaved changes.</p>
           <button class="btn secondary" type="button" id="reset-demo">Reset demo data</button>

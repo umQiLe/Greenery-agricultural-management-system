@@ -1,4 +1,6 @@
-(() => {
+(async () => {
+  await Greenery.ready;
+  const member = Greenery.member;
   const status = document.querySelector('#marketStatus');
   const dialog = document.querySelector('#offerDialog');
   const form = document.querySelector('#offerForm');
@@ -16,14 +18,38 @@
     document.querySelector('.product-hero img').src = product.image;
     document.querySelector('#product').hidden = false;
     status.hidden = true;
+    const submit = form.querySelector('[type=submit]');
+    const offerStatus = document.querySelector('#offerStatus');
+    if (member) {
+      document.querySelector('#offerMode').textContent = 'All signed-in members can see these offers and contact details.';
+      document.querySelector('#phoneLabel').textContent = 'Contact phone number';
+      document.querySelector('#publishNotice').hidden = false;
+      submit.textContent = 'Publish offer';
+    }
 
     function offers() {
       const data = Greenery.get(key, []);
       return Array.isArray(data) ? data.filter(offer => offer && Number.isFinite(offer.price)) : [];
     }
 
-    function render() {
-      const entries = offers();
+    let request = 0;
+    async function refresh() {
+      if (!member) return render(offers());
+      const current = ++request;
+      offerStatus.textContent = 'Loading offers…';
+      offerStatus.hidden = false;
+      try {
+        const result = await Greenery.api('/offers?product=' + encodeURIComponent(product.id));
+        if (current !== request) return;
+        render(result.offers);
+        offerStatus.hidden = true;
+      } catch (err) {
+        if (current !== request) return;
+        offerStatus.textContent = 'Unable to refresh offers. ' + err.message;
+      }
+    }
+
+    function render(entries) {
       for (const type of ['buy', 'sell']) {
         const container = document.getElementById(type + 'Details');
         container.replaceChildren();
@@ -41,15 +67,26 @@
           const remove = document.createElement('button');
           remove.className = 'btn secondary';
           remove.textContent = 'Remove offer';
-          remove.onclick = () => {
+          remove.onclick = async () => {
             if (!confirm('Remove this offer for ' + product.name + '?')) return;
-            if (Greenery.set(key, offers().filter(entry => entry.date !== offer.date))) {
-              render();
+            remove.disabled = true;
+            try {
+              if (member) {
+                await Greenery.api('/offers', {action: 'delete', product: product.id, id: offer.id});
+              } else if (!Greenery.set(key, offers().filter(entry => entry.date !== offer.date))) {
+                return;
+              }
+              card.remove();
+              await refresh();
               document.getElementById(type + 'Button').focus();
               Greenery.notify('Offer removed.');
+            } catch (err) {
+              Greenery.notify(err.message);
+            } finally {
+              remove.disabled = false;
             }
           };
-          card.append(remove);
+          if (!member || offer.mine || member.admin) card.append(remove);
           container.append(card);
         }
         if (!container.childElementCount) {
@@ -66,7 +103,7 @@
         form.reset();
         side = type;
         document.querySelector('#offerTitle').textContent = (type === 'buy' ? 'Buy ' : 'Sell ') + product.name;
-        form.elements.namedItem('name').value = Greenery.name();
+        form.elements.namedItem('name').value = member?.name || Greenery.name();
         document.querySelector('#offerLocation').hidden = type !== 'sell';
         form.elements.location.required = type === 'sell';
         error.textContent = '';
@@ -74,24 +111,38 @@
       };
     }
     document.querySelector('#cancelOffer').onclick = () => dialog.close();
-    form.onsubmit = event => {
+    form.onsubmit = async event => {
       event.preventDefault();
+      if (submit.disabled) return;
       const data = new FormData(form);
       const offer = {
         side, name: data.get('name').trim(), price: Number(data.get('price')),
-        contact: data.get('contact'), location: data.get('location').trim(), date: Date.now()
+        contact: data.get('contact'), location: side === 'sell' ? data.get('location').trim() : ''
       };
-      if (!Greenery.set(key, [offer, ...offers()])) {
-        error.textContent = 'Unable to save. Check your browser storage and try again.';
-        return;
+      error.textContent = '';
+      submit.disabled = true;
+      document.querySelector('#cancelOffer').disabled = true;
+      try {
+        if (member) {
+          await Greenery.api('/offers', {product: product.id, action: 'add', ...offer});
+        } else if (!Greenery.set(key, [{...offer, date: Date.now()}, ...offers()])) {
+          error.textContent = 'Unable to save. Check your browser storage and try again.';
+          return;
+        }
+        dialog.close();
+        Greenery.notify(member ? 'Offer published.' : 'Offer saved on this device.');
+        refresh();
+      } catch (err) {
+        error.textContent = err.message;
+      } finally {
+        submit.disabled = false;
+        document.querySelector('#cancelOffer').disabled = false;
       }
-      dialog.close();
-      render();
-      Greenery.notify('Offer saved on this device.');
     };
-    render();
-    window.addEventListener('pageshow', event => { if (event.persisted) render(); });
-    window.addEventListener('storage', render);
+    dialog.oncancel = event => { if (submit.disabled) event.preventDefault(); };
+    refresh();
+    window.addEventListener('pageshow', event => { if (event.persisted) refresh(); });
+    if (!member) window.addEventListener('storage', refresh);
   }
 
   fetch('data.json').then(response => {
@@ -104,4 +155,4 @@
   }).catch(() => {
     status.textContent = 'Could not load this product. Refresh to try again.';
   });
-})();
+})().catch(error => { document.querySelector('#marketStatus').textContent = error.message; });

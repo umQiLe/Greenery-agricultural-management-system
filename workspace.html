@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>My account · Greenery</title>
+  <link rel="icon" href="images/favicon.svg">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="workspace.css">
+  <script defer src="app.js"></script>
+  <script defer src="workspace.js"></script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="wrap">
+    <div class="workspace">
+      <div class="panel">
+        <p class="eyebrow">Your Greenery account</p>
+        <h1 id="heading">Welcome back</h1>
+        <p class="muted" id="intro">Keep farm plans and courses private. Choose which offers and discussions to share with members.</p>
+        <noscript>Enable JavaScript to use this page.</noscript>
+        <form id="access" hidden method="post" autocomplete="off">
+          <label id="name-row" hidden>Display name<input name="name" maxlength="50" autocomplete="nickname" pattern=".*\S.*"></label>
+          <label>Username<input name="handle" autocomplete="username" minlength="3" maxlength="32" autocapitalize="none"
+            pattern="[a-zA-Z][a-zA-Z0-9_]{2,31}" required title="Start with a letter. Use 3–32 letters, numbers or underscores."></label>
+          <label>Password<input name="password" type="password" autocomplete="current-password" minlength="12" maxlength="128" required></label>
+          <small id="guidance" class="muted" hidden>Use 12–128 characters. Choose a unique password and keep it safe. There’s no email recovery.</small>
+          <button class="btn" id="continue">Sign in</button>
+          <button type="button" id="switch">Create an account</button>
+        </form>
+        <div id="member-actions" hidden>
+          <a class="btn" href="loggedInHomepage.html">Open my farm →</a>
+          <a href="settings.html">Edit my profile</a>
+          <a href="support.html" id="inbox">My support tickets</a>
+          <button id="logout" type="button" class="btn secondary">Sign out</button>
+        </div>
+        <p role="alert" id="feedback"></p>
+        <div id="demo-help" hidden>
+          <p>Run <code>node server.cjs</code> to enable accounts. The static preview stores demo data in this browser.</p>
+          <a class="btn" href="loggedInHomepage.html">Explore the demo</a>
+        </div>
+      </div>
+      <aside>
+        <h2>One farm, one place.</h2>
+        <p>Compare field conditions, keep track of lessons and find your next buyer.</p>
+      </aside>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+</body>
+</html>

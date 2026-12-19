@@ -27,7 +27,8 @@
         </div>
       </section>
       <h2>Offers</h2>
-      <p class="muted">These offers stay in this browser. Use demo contact details.</p>
+      <p class="muted" id="offerMode">These offers stay in this browser. Use demo contact details.</p>
+      <p role="status" id="offerStatus" hidden></p>
       <div class="offer-grid">
         <section class="card">
           <div class="offer-header">
@@ -50,8 +51,9 @@
         <h2 id="offerTitle"></h2>
         <label>Name<input required name="name" maxlength="60" pattern=".*\S.*" autofocus></label>
         <label>Price per kg (RM)<input type="number" min="0.01" max="99999" step="0.01" required name="price" inputmode="decimal"></label>
-        <label>Demo phone number<input type="tel" required name="contact" pattern="\+?[0-9]{7,15}" placeholder="0123456789" title="7 to 15 digits, optionally starting with +"></label>
+        <label><span id="phoneLabel">Demo phone number</span><input type="tel" required name="contact" pattern="\+?[0-9]{7,15}" placeholder="0123456789" title="7 to 15 digits, optionally starting with +"></label>
         <label id="offerLocation">Location<input name="location" maxlength="100" pattern=".*\S.*"></label>
+        <p id="publishNotice" hidden>Publishing shares your name, phone number and offer details with all signed-in members.</p>
         <p role="alert" id="offerError"></p>
         <div class="offer-header">
           <button class="btn secondary" id="cancelOffer" type="button">Cancel</button>

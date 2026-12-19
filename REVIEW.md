@@ -18,11 +18,11 @@ Baseline [f362152](https://github.com/umQiLe/VHack/commit/f362152828553ca7be860d
 
 Run the site on loopback. Test fresh and returning visitors with dummy data at phone and desktop widths. Exercise validation, failed requests, navigation, product isolation, keyboard actions, local persistence and reset. Review the changes with the gstack pre-landing checklist, repair reproducible findings, and retest. Keep sensitive originals outside diff output.
 
-## Deployment boundary
+## First release boundary at a09cefd
 
 The static version is a shared-device demonstration. Real accounts, multi-user moderation and exchange, provider-backed messaging and checkout require product decisions and a backend. Treat crop matches as examples based on the three original crop cards, not agronomic advice.
 
-## Pre-Landing Review
+## Pre-Landing Review of the guest experience
 
 PR type: mixed
 
@@ -42,9 +42,21 @@ Both verified blockers were fixed and covered in smoke.cjs.
 - Confirmed plan selection, whitespace validation, profile persistence, support draft download and deletion, offer cancellation and removal, product isolation, invalid product/course IDs, cross-tab reply preservation, all 20 lessons and reset.
 - Scoped whitespace checks and Node syntax checks passed. The live demo uses fictional records. No payment, outbound support ticket or public post was made.
 
-## Remaining work before a public launch
+## Second release · shared accounts and persistence
 
-1. The repository owner should revoke or rotate the previously embedded weather credential. The local rewrite does not remove historical copies.
-2. Define user roles, privacy and retention requirements, then implement server-side identity, storage, moderation and access controls for shared posts and offers. The current demo shares one browser profile and has no real accounts.
-3. Connect verified support and payment providers only if those services are required. Define how pending, failed, refunded and cancelled transactions should behave.
-4. Obtain local agronomy review for any recommendations beyond the illustrative crop examples. Test on physical mobile devices and additional browser engines before release.
+This update adds a Node.js and SQLite service with local guest fallback. The first release's account limitation applies only to static hosting and guest mode. Private records carry per-user revisions. Members share published offers, posts and replies. Administrators can moderate posts and offers, answer tickets and mark them closed. An explicit local operator command grants the role. The site has no default administrator.
+
+### Review and tests
+
+- Used the gstack review checklist and review-precision library on the scoped update. The complete gstack CLI was unavailable. The checklist covered data preservation, boundary checks, concurrent changes, frontend and test coverage.
+- The original Chrome run with two disposable accounts caught a support inbox failure. Both joined tables defined the sort column. A standalone SQLite test reproduced the issue. The ticket query now orders by the qualified ticket columns. The regression runs in records-test.cjs.
+- The full account rerun passed registration, sign-out, sign-in, saved farm and course restoration, stale preference rejection, private bookmarks, member-visible offers, reactions, replies, ownership enforcement, ticket isolation, administrator replies, closure and moderation. It used two separate browser profiles and an in-memory database.
+- The guest suite passed all 14 routes at 320, 375, 768 and 1366 pixels. Four direct tests passed for inbox ordering and privacy, record validation and conflicts, moderation and the simulated subscription provider.
+- A fresh disk-backed instance started on loopback. The public home page and signed-out account state were verified. A production deployment, database restore and live payment were not performed.
+
+### Release boundaries
+
+1. Revoke or rotate the retired OpenWeather credential through the provider. The rewrite cannot remove copies in Git history.
+2. The shared backend targets a single Node process. The current lists show the latest 200 discussions, 250 offers per product and 250 tickets with open items first. Incoming changes appear on refresh. Plan pagination and backup testing before scaling.
+3. Billing is disabled by default. Checkout, customer portal and status lookup were tested with a simulated provider only. Confirm pricing, benefits, fulfillment, service terms, refund handling and provider configuration before accepting payments.
+4. Publish behind HTTPS only after checking operator access, privacy and retention policies, abuse controls, customer recovery and monitoring. Obtain local agronomy review before using illustrative matches as planting advice.

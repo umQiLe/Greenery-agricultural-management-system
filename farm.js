@@ -1,7 +1,11 @@
-(() => {
+(async () => {
   'use strict';
+  await Greenery.ready;
   const form = document.getElementById('farm');
   const fields = form.elements;
+  const submit = document.getElementById('compare');
+  const destination = Greenery.member ? 'to your account' : 'in this browser';
+  document.getElementById('plan-storage').textContent = 'Save one plan ' + destination + '.';
   const status = document.getElementById('saved');
   const weather = document.getElementById('weather');
   const forecast = document.getElementById('forecast');
@@ -53,18 +57,21 @@
     status.textContent = message;
   }
   let pending;
+  let revision = 0;
   function cancelLookup() {
     pending?.abort();
     pending = null;
     weather.disabled = false;
   }
   function edited() {
+    revision++;
     cancelLookup();
     status.textContent = 'Unsaved changes. Compare again to update the results.';
     document.getElementById('results').hidden = true;
     document.getElementById('empty').hidden = false;
   }
   function showSample() {
+    revision++;
     cancelLookup();
     forecast.textContent = 'Sample conditions. You can also look up current weather.';
     load(example, 'Sample preview. Save to replace your current plan.');
@@ -74,16 +81,31 @@
     if (pending || event.target === fields.town) forecast.textContent = 'Use a town name for Open-Meteo or enter conditions manually.';
     edited();
   });
-  form.onsubmit = event => {
+  form.onsubmit = async event => {
     event.preventDefault();
+    if (submit.disabled) return;
     if (pending) forecast.textContent = 'Weather lookup cancelled. Using the conditions entered below.';
     cancelLookup();
     const plan = Object.fromEntries(new FormData(form));
     plan.town = plan.town.trim();
-    const saved = Greenery.set('farm', plan);
-    status.textContent = saved ? 'Plan saved in this browser.' : 'Preview only. Could not save your plan.';
-    if (saved && location.search) history.replaceState(null, '', location.pathname);
+    const submitted = revision;
+    submit.disabled = true;
+    status.textContent = 'Saving plan…';
     compare(plan, true);
+    let saved = false;
+    try {
+      saved = await Greenery.set('farm', plan);
+    } catch {
+      // The comparison is still usable without a saved plan.
+    } finally {
+      submit.disabled = false;
+    }
+    if (submitted !== revision) {
+      if (!saved) Greenery.notify('Could not save the previous plan.');
+      return;
+    }
+    status.textContent = saved ? 'Plan saved ' + destination + '.' : 'Preview only. Could not save your plan.';
+    if (saved && location.search) history.replaceState(null, '', location.pathname);
   };
 
   async function request(url, signal) {
@@ -130,4 +152,5 @@
   const saved = Greenery.get('farm', null);
   if (new URLSearchParams(location.search).get('example') === '1') showSample();
   else if (saved) load(saved, 'Saved plan restored.');
+  form.removeAttribute('inert');
 })();

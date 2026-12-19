@@ -8,13 +8,14 @@
   <link rel="stylesheet" href="pricing.css">
   <script defer src="app.js"></script>
   <script defer src="preferences.js"></script>
+  <script defer src="subscriptions.js"></script>
 </head>
 <body>
   <header id="site-header"></header>
   <main class="wrap">
     <p class="eyebrow">Pricing</p>
     <h1>Choose your plan</h1>
-    <p class="muted">Compare sample plans. Choosing one only saves a preference in this browser. All demo features stay open and there’s no charge.</p>
+    <p class="muted" id="plan-info">Compare sample plans. Saving a preference is free and keeps all features open.</p>
     <div class="plan-grid" id="plan-grid">
       <section class="card plan-card">
         <p class="eyebrow">Free</p>
@@ -25,7 +26,7 @@
           <li>Community access</li>
           <li>Monthly newsletter</li>
         </ul>
-        <button type="button" class="btn" data-plan="Free">Choose Seedling</button>
+        <button type="button" class="btn" data-plan="Free" disabled>Choose Seedling</button>
       </section>
       <section class="card plan-card">
         <p class="eyebrow">Advanced</p>
@@ -37,7 +38,7 @@
           <li>Monthly newsletter</li>
           <li>Showcase up to five crops</li>
         </ul>
-        <button type="button" class="btn" data-plan="Growth">Choose Growth</button>
+        <button type="button" class="btn" data-plan="Growth" disabled>Choose Growth</button>
       </section>
       <section class="card plan-card">
         <p class="eyebrow">Premium</p>
@@ -51,10 +52,11 @@
           <li>Advanced analytics</li>
           <li>Exclusive market insights</li>
         </ul>
-        <button type="button" class="btn" data-plan="Harvest">Choose Harvest</button>
+        <button type="button" class="btn" data-plan="Harvest" disabled>Choose Harvest</button>
       </section>
     </div>
     <p class="muted" id="plan-status" role="status"></p>
+    <div id="plan-actions"></div>
     <a href="settings.html">View profile settings</a>
   </main>
   <footer id="site-footer"></footer>

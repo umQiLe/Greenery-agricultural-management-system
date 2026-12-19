@@ -15,7 +15,8 @@
   <main class="wrap">
     <p class="eyebrow">Grow together</p>
     <h1>Community</h1>
-    <p class="muted">Explore sample discussions. Your posts, replies and reactions stay in this browser.</p>
+    <p id="forumMode" class="muted"></p>
+    <p id="forumError" role="alert" hidden></p>
     <div class="forum">
       <aside>
         <form id="postForm" class="card">
@@ -31,7 +32,7 @@
               <option>Farm update</option>
             </select>
           </label>
-          <button class="btn">Post</button>
+          <button class="btn" disabled>Post</button>
         </form>
         <section class="card archive">
           <h2>From the archive</h2>

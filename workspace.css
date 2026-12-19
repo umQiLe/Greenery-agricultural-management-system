@@ -1,0 +1,10 @@
+.workspace { max-width:990px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; background:white; border:1px solid var(--line); border-radius:24px; overflow:hidden }
+.workspace h1 { font-size:clamp(2.15rem,3.3vw,3rem); overflow-wrap:anywhere }
+.panel { padding:clamp(24px,4vw,54px); min-width:0; align-self:center }
+.workspace aside { background:linear-gradient(transparent 15%,#082415ee 100%),url('images/adele-payman-2oYMwuFgnTg-unsplash.jpg') center/cover; display:flex; flex-direction:column; justify-content:end; color:white; min-height:470px; padding:40px }
+.workspace aside p { max-width:310px }
+#access,#member-actions { display:grid; gap:16px; margin-top:24px }
+#member-actions { justify-items:start; gap:22px }
+#switch { text-decoration:underline; text-underline-offset:4px; color:var(--green); font-weight:600; min-height:40px }
+#feedback { color:#933327; margin-top:14px }
+@media(max-width:760px) { .workspace { grid-template-columns:1fr } .workspace aside { min-height:210px; padding:24px } }

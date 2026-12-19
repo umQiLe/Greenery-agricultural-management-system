@@ -4,6 +4,10 @@
   const base = new URL('.', document.currentScript.src);
   const url = path => new URL(path, base).href;
   const current = location.pathname.split('/').pop();
+  const connected = Boolean(document.querySelector('meta[name="greenery-api"]'));
+  let member = null;
+  let values = {};
+  let versions = {};
   const links = [
     ['homepage.html', 'Home'],
     ['loggedInHomepage.html', 'My farm'],
@@ -24,7 +28,7 @@
         `<a href="${url(path)}" ${path.endsWith('/'+current) || current === path || current === other ? 'aria-current="page"' : ''}>${label}</a>`).join('')}
         <a class="mobile-help" href="${url('support.html')}">Help &amp; support</a>
       </nav>
-      <a class="profile-link" href="${url('settings.html')}" aria-label="Profile settings" title="Profile settings">
+      <a class="profile-link" href="${url(connected ? 'workspace.html' : 'settings.html')}" aria-label="Account" title="Account">
         <span class="avatar"></span><span class="profile-name"></span>
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
       </a>
@@ -34,7 +38,7 @@
     </div>`;
   document.querySelector('main').id = 'main-content';
   document.getElementById('site-footer').innerHTML = `<div class="site-bar">${brand}
-    <span>Local demo · Use sample data only</span>
+    <span id="mode">Local demo · Use sample data only</span>
     <a href="${url('homepage.html#faq')}">FAQ</a><a href="${url('settings.html')}">Settings</a>
     <a href="${url('support.html')}">Help &amp; support</a></div>`;
   const menu = document.getElementById('menu-toggle');
@@ -66,18 +70,24 @@
     timer = setTimeout(() => { status.textContent = ''; }, 5000);
   }
   function get(key, fallback) {
+    if (member) return values[key] ?? fallback;
     try { return JSON.parse(localStorage.getItem(prefix + key)) ?? fallback; }
     catch { return fallback; }
   }
   function name() {
     const value = get('profile', {}).name;
-    return typeof value === 'string' && value.trim() ? value.trim() : 'Demo farmer';
+    return typeof value === 'string' && value.trim() ? value.trim() : member?.name || 'Demo farmer';
   }
   function refreshProfile() {
-    header.querySelector('.profile-name').textContent = name();
-    header.querySelector('.avatar').textContent = Array.from(name())[0].toUpperCase();
+    const entry = connected && !member;
+    header.querySelector('.profile-name').textContent = entry ? 'Sign in' : name();
+    header.querySelector('.avatar').textContent = entry ? '→' : Array.from(name())[0].toUpperCase();
+    header.querySelector('.profile-link').setAttribute('aria-label',entry ? 'Sign in or register' : member ? 'My account' : 'Profile settings');
+    header.querySelector('.profile-link').classList.toggle('guest-link',entry);
+    if (member) document.querySelector('#mode').textContent = 'Signed in as @'+member.handle;
   }
   function set(key, value) {
+    if (member) return saveAccount(key,value);
     try {
       const keys = get('index', []);
       if (!keys.includes(key)) localStorage.setItem(prefix + 'index', JSON.stringify([...keys, key]));
@@ -90,6 +100,7 @@
   }
 
   function reset() {
+    if (member) return false;
     try {
       for (const key of get('index', [])) localStorage.removeItem(prefix + key);
       localStorage.removeItem(prefix + 'index');
@@ -97,15 +108,71 @@
       return true;
     } catch { notify('Could not clear demo data. Check browser storage.'); return false; }
   }
-  window.Greenery = { get, set, name, notify, reset };
+  async function api(path, body) {
+    const headers = {};
+    if (member) headers['X-Greenery-Member'] = String(member.id);
+    if (body) headers['Content-Type'] = 'application/json';
+    let response;
+    try {
+      response = await fetch(url('api'+path), {
+        method:body ? 'POST' : 'GET', headers, body:body ? JSON.stringify(body) : undefined,
+        cache:'no-store', credentials:'same-origin', signal:AbortSignal.timeout(20000)
+      });
+    } catch {
+      throw new Error('Could not reach Greenery. Check your connection and refresh before retrying.');
+    }
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || 'Please try again.');
+    return result;
+  }
+  async function saveAccount(key,value) {
+    try {
+      const saved = await api('/preferences',{key,value,version:versions[key] || 0});
+      values[key] = saved.value;
+      versions[key] = saved.version;
+      if (key === 'profile') {
+        member.name = saved.value.name;
+        refreshProfile();
+      }
+      return true;
+    } catch (err) { notify(err.message); return false; }
+  }
+  const updates = connected && 'BroadcastChannel' in window ? new BroadcastChannel('greenery-identity') : null;
+  if (updates) updates.onmessage = () => location.reload();
+  window.Greenery = {get,set,name,notify,reset,connected,api,member,identityChanged:() => updates?.postMessage('reload')};
+  const main = document.querySelector('main');
+  async function initialize() {
+    if (connected) {
+      main.inert = true;
+      try {
+        const state = await api('/state');
+        member = Greenery.member = state.member;
+        values = state.values || {};
+        versions = state.versions || {};
+        Greenery.billing = state.billing;
+      } catch {
+        const error = document.createElement('div');
+        error.className = 'wrap';
+        error.innerHTML = '<h1>Unable to load your account</h1><button class="btn">Try again</button>';
+        error.querySelector('button').onclick = () => location.reload();
+        main.replaceChildren(error);
+        main.inert = false;
+        return new Promise(() => {});
+      }
+      main.inert = false;
+    }
+    refreshProfile();
+    document.body.dataset.ready = 'true';
+  }
+  Greenery.ready = initialize();
   window.addEventListener('pageshow', e => {
     if (e.persisted) location.reload();
     else refreshProfile();
   });
   window.addEventListener('storage', e => {
+    if (member) return;
     if (e.key === prefix + 'profile') refreshProfile();
     // The index is removed last, after all local demo records have been cleared.
     if (e.key === prefix + 'index' && e.newValue === null) location.reload();
   });
-  refreshProfile();
 })();

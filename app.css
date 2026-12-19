@@ -72,3 +72,11 @@ textarea { resize:vertical }
   #site-footer span { flex-basis:100% }
   .card { padding:18px }
 }
+.guest-link { border:1px solid var(--line); padding:8px 15px; border-radius:999px; color:var(--green) }
+.guest-link .profile-name { display:inline }
+.guest-link .avatar,.guest-link svg { display:none }
+@media(max-width:400px) {
+  .guest-link { padding:7px 10px }
+  .site-bar .brand { font-size:1.35rem; gap:5px }
+  .site-bar { gap:6px }
+}

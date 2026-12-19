@@ -1,4 +1,5 @@
-(() => {
+(async () => {
+  await Greenery.ready;
   const courses = [
     {
       id: 'fundamentals',
@@ -233,13 +234,26 @@
       if (focus) byId('lesson-title').focus();
     }
 
-    toggle.addEventListener('click', () => {
-      if (done.has(current)) done.delete(current);
-      else done.add(current);
-      if (!Greenery.set(progressKey(course), [...done])) {
-        Greenery.notify('Progress changed on this page but could not be saved.');
+    toggle.addEventListener('click', async () => {
+      if (toggle.disabled) return;
+      const updated = new Set(done);
+      if (updated.has(current)) updated.delete(current);
+      else updated.add(current);
+      toggle.disabled = true;
+      byId('course-status').textContent = 'Saving progress…';
+      let saved = false;
+      try {
+        saved = await Greenery.set(progressKey(course), [...updated]);
+      } catch {
+        // Keep the last confirmed account progress on a failed request.
+      } finally {
+        toggle.disabled = false;
       }
+      if (saved || !Greenery.member) done = updated;
       renderProgress();
+      if (!saved) Greenery.notify(Greenery.member
+        ? 'Could not save your progress. Please try again.'
+        : 'Progress changed on this page but could not be saved.');
     });
     next.addEventListener('click', () => openLesson(current + 1));
     function refreshProgress() {
@@ -250,7 +264,7 @@
       if (event.persisted) refreshProgress();
     });
     window.addEventListener('storage', event => {
-      if (!event.key || event.key.endsWith(progressKey(course))) refreshProgress();
+      if (!Greenery.member && (!event.key || event.key.endsWith(progressKey(course)))) refreshProgress();
     });
     document.title = course.title + ' · Greenery';
     byId('course-title').textContent = course.title;
@@ -259,12 +273,15 @@
   }
 
   if (byId('ct1')) {
+    byId('progress-storage').textContent = Greenery.member
+      ? 'Your progress is saved to your account.'
+      : 'Your progress stays in this browser.';
     showCatalog();
     window.addEventListener('pageshow', event => {
       if (event.persisted) showCatalog();
     });
     window.addEventListener('storage', event => {
-      if (!event.key || courses.some(course => event.key.endsWith(progressKey(course)))) showCatalog();
+      if (!Greenery.member && (!event.key || courses.some(course => event.key.endsWith(progressKey(course))))) showCatalog();
     });
   } else {
     showCourse();

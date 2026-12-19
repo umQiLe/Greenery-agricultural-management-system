@@ -23,7 +23,7 @@
         </details>
         <details>
           <summary>How do I list a buy or sell offer?</summary>
-          <p>Find your crop in <a href="farmhub.html">Farm Hub</a>, open the listing and add an offer. Demo offers remain in this browser.</p>
+          <p>Find your crop in <a href="farmhub.html">Farm Hub</a>, open the listing and add an offer.</p>
         </details>
         <details>
           <summary>Will I be charged for changing plans?</summary>
@@ -31,13 +31,16 @@
         </details>
         <details>
           <summary>Where is my data saved?</summary>
-          <p>Greenery keeps demo data in this browser. To remove it, open <a href="settings.html">Settings</a> and choose Reset demo data.</p>
+          <p data-demo>Greenery keeps demo data in this browser. To remove it, open <a href="settings.html">Settings</a> and choose Reset demo data.</p>
+          <p data-account hidden>Greenery saves your profile and support requests with your account. Visit your <a href="workspace.html">workspace</a> to manage your account.</p>
         </details>
       </section>
-      <form class="card support-form" id="support-form" autocomplete="off">
-        <noscript>Enable JavaScript to save or download your draft.</noscript>
-        <h2>Prepare a support request</h2>
-        <p class="muted">Save one draft here or download it as a text file to share yourself. This demo can’t send messages. Use sample contact details.</p>
+      <noscript>Enable JavaScript to use the support form.</noscript>
+      <form class="card support-form" id="support-form" autocomplete="off" hidden>
+        <h2 data-demo>Prepare a support request</h2>
+        <p class="muted" data-demo>Save one draft here or download it as a text file to share yourself. <a href="workspace.html">Sign in</a> to submit a ticket. Use sample contact details in the demo.</p>
+        <h2 data-account hidden>New support ticket</h2>
+        <p class="muted" data-account hidden>Save a private draft or submit a ticket to the support team. Leave out contact details. You’ll find replies below.</p>
         <label for="topic">Topic</label>
         <select id="topic" name="topic">
           <option>Farm suggestions</option>
@@ -47,20 +50,53 @@
           <option>Plans and profile</option>
           <option>Other</option>
         </select>
-        <label for="contact-name">Name (optional)</label>
-        <input id="contact-name" name="contact" maxlength="80" placeholder="Ari Lee">
-        <label for="contact-email">Reply email (optional)</label>
-        <input id="contact-email" name="email" type="email" maxlength="254" placeholder="ari@example.com">
+        <label data-demo for="contact-name">Name (optional)</label>
+        <input data-demo id="contact-name" name="contact" maxlength="80" placeholder="Ari Lee">
+        <label data-demo for="contact-email">Reply email (optional)</label>
+        <input data-demo id="contact-email" name="email" type="email" maxlength="254" placeholder="ari@example.com">
         <label for="message">Message</label>
         <textarea id="message" name="message" rows="5" maxlength="3000" required placeholder="What happened and what did you expect?"></textarea>
         <div class="support-actions">
-          <button type="submit" class="btn" disabled>Save draft</button>
-          <button type="submit" class="btn secondary" value="download" disabled>Download .txt</button>
+          <button data-account type="submit" class="btn" value="create" disabled hidden>Submit ticket</button>
+          <button type="submit" class="btn" value="draft" disabled>Save draft</button>
+          <button data-demo type="submit" class="btn secondary" value="download" disabled>Download .txt</button>
           <button type="button" id="clear-draft" hidden>Delete draft</button>
         </div>
         <span id="support-status" role="status"></span>
       </form>
     </div>
+    <section id="ticket-history" aria-labelledby="history-heading" data-account hidden>
+      <div class="history-header">
+        <h2 id="history-heading">Your tickets</h2>
+        <button class="btn secondary" id="refresh-tickets" type="button">Refresh</button>
+      </div>
+      <p id="ticket-status" class="muted" role="status"></p>
+      <div id="ticket-list"></div>
+    </section>
+    <template id="ticket-template">
+      <article class="card ticket">
+        <div class="ticket-header">
+          <h3></h3>
+          <span class="ticket-state"></span>
+        </div>
+        <p class="ticket-meta muted"></p>
+        <p class="ticket-message"></p>
+        <div class="ticket-answer" hidden>
+          <strong>Support reply</strong>
+          <p></p>
+        </div>
+        <form class="ticket-reply">
+          <label>Reply to this ticket
+            <textarea name="reply" rows="3" maxlength="3000" required></textarea>
+          </label>
+          <div class="reply-actions">
+            <label><input type="checkbox" name="closed"> Mark closed</label>
+            <button type="submit" class="btn">Save reply</button>
+          </div>
+          <span role="status"></span>
+        </form>
+      </article>
+    </template>
   </main>
   <footer id="site-footer"></footer>
 </body>

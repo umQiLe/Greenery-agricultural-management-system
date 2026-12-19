@@ -1,4 +1,5 @@
-(() => {
+(async () => {
+  await Greenery.ready;
   const search = document.querySelector('#searchInput');
   const filters = document.querySelector('#filters');
   const container = document.querySelector('#itemContainer');
@@ -7,6 +8,7 @@
   const key = 'market.saved';
   let filter = 'all';
   let products = [];
+  let saving = false;
 
   function savedProducts() {
     const ids = Greenery.get(key, []);
@@ -43,14 +45,26 @@
       const bookmark = card.querySelector('button');
       bookmark.setAttribute('aria-label', 'Save ' + product.name);
       bookmark.setAttribute('aria-pressed', saved.has(product.id));
-      bookmark.addEventListener('click', () => {
+      bookmark.disabled = saving;
+      bookmark.addEventListener('click', async () => {
+        if (saving) return;
         const ids = savedProducts();
         if (!ids.delete(product.id)) ids.add(product.id);
-        if (!Greenery.set(key, [...ids])) return;
-        bookmark.setAttribute('aria-pressed', ids.has(product.id));
-        if (filter === 'saved') {
-          showProducts();
-          filters.querySelector('[value=saved]').focus();
+        saving = true;
+        for (const button of container.querySelectorAll('.bookmark')) button.disabled = true;
+        try {
+          if (!await Greenery.set(key, [...ids])) return;
+          bookmark.setAttribute('aria-pressed', ids.has(product.id));
+          if (filter === 'saved' || !bookmark.isConnected) showProducts();
+        } catch (error) {
+          Greenery.notify(error.message);
+        } finally {
+          saving = false;
+          for (const button of container.querySelectorAll('.bookmark')) button.disabled = false;
+          if (document.activeElement === document.body) {
+            if (bookmark.isConnected) bookmark.focus();
+            else filters.querySelector('[aria-pressed=true]').focus();
+          }
         }
       });
       container.append(card);
@@ -77,4 +91,4 @@
   }).catch(() => {
     status.textContent = 'Could not load produce. Refresh the page to try again.';
   });
-})();
+})().catch(error => { document.querySelector('#results').textContent = error.message; });

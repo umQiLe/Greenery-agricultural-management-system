@@ -1,4 +1,6 @@
-(() => {
+(async () => {
+  await Greenery.ready;
+  const member = Greenery.member;
   const search = document.querySelector('#searchBar');
   const filter = document.querySelector('#feedFilter');
   const feed = document.querySelector('#discussions');
@@ -7,6 +9,42 @@
   const template = document.querySelector('#thread');
   const postsKey = 'forum.posts';
   const drafts = new Map();
+  const expanded = new Set();
+  const error = document.querySelector('#forumError');
+  const forum = document.querySelector('.forum');
+  const submit = postForm.querySelector('button');
+  let shared = [];
+  document.querySelector('#forumMode').textContent = member
+    ? 'Signed-in members can read your posts and replies under your name.'
+    : 'Explore sample discussions. Your posts, replies and reactions stay in this browser.';
+  if (member) filter.querySelector('[value=recommended]').remove();
+
+  async function loadShared() {
+    try {
+      shared = (await Greenery.api('/community')).posts;
+      error.hidden = true;
+    } catch (err) {
+      error.textContent = 'Unable to refresh discussions. ' + err.message;
+      error.hidden = false;
+    }
+  }
+
+  async function publish(body) {
+    if (forum.inert) return false;
+    forum.inert = true;
+    try {
+      await Greenery.api('/community', body);
+      await loadShared();
+      return true;
+    } catch (err) {
+      error.textContent = err.message;
+      error.hidden = false;
+      Greenery.notify(err.message);
+      return false;
+    } finally {
+      forum.inert = false;
+    }
+  }
   const createId = () => Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
   let samples = [];
   let unavailable = false;
@@ -51,6 +89,7 @@
     const card = template.content.firstElementChild.cloneNode(true);
     const key = 'forum.thread.' + post.id;
     function latest() {
+      if (member) return post;
       const state = Greenery.get(key, null);
       const replies = Array.isArray(state?.replies) ? state.replies : [];
       return {
@@ -64,7 +103,7 @@
     card.querySelector('.topic').textContent = post.tags.join(' · ');
     const message = card.querySelector('.message');
     message.textContent = post.content;
-    if (!mine && post.picture) {
+    if (!member && !mine && post.picture) {
       const image = document.createElement('img');
       image.src = 'images/' + post.picture;
       image.alt = '';
@@ -80,7 +119,7 @@
     const form = panel.querySelector('form');
     form.elements.message.value = drafts.get(post.id) || '';
     form.elements.message.addEventListener('input', () => drafts.set(post.id, form.elements.message.value));
-    if (form.elements.message.value) {
+    if (form.elements.message.value || expanded.has(post.id)) {
       panel.hidden = false;
       comment.setAttribute('aria-expanded', 'true');
     }
@@ -95,8 +134,11 @@
         const text = document.createElement('p');
         name.textContent = reply.username;
         text.textContent = reply.text;
-        row.append(name, text, removeButton('Remove reply', () => {
-          if (save(state => {
+        row.append(name, text);
+        if (!member || reply.mine || member.admin) row.append(removeButton('Remove reply', async () => {
+          if (member) {
+            if (await publish({action: 'deleteReply', id: reply.id})) display();
+          } else if (save(state => {
             state.replies = state.replies.filter(item => item.id !== reply.id);
           })) comment.focus();
         }));
@@ -118,34 +160,45 @@
     }
 
     for (const button of buttons) {
-      button.onclick = () => save(state => {
-        state.reaction = button.getAttribute('aria-pressed') === 'true' ? null : button.value;
-      });
+      button.onclick = async () => {
+        const reaction = button.getAttribute('aria-pressed') === 'true' ? null : button.value;
+        if (member) {
+          if (await publish({action: 'react', id: post.id, reaction})) display();
+        } else save(state => { state.reaction = reaction; });
+      };
     }
     comment.onclick = () => {
       panel.hidden = !panel.hidden;
       comment.setAttribute('aria-expanded', !panel.hidden);
       if (!panel.hidden) {
+        expanded.add(post.id);
         update(latest());
         form.elements.message.focus();
-      }
+      } else expanded.delete(post.id);
     };
-    form.onsubmit = event => {
+    form.onsubmit = async event => {
       event.preventDefault();
       const text = readMessage(form);
-      if (text && save(state => {
-        state.replies.push({id: createId(), username: Greenery.name(), text});
-      })) {
+      if (!text) return;
+      const saved = member
+        ? await publish({action: 'reply', id: post.id, text})
+        : save(state => { state.replies.push({id: createId(), username: Greenery.name(), text}); });
+      if (saved) {
         drafts.delete(post.id);
         form.reset();
+        if (member) display();
         Greenery.notify('Reply saved.');
       }
     };
-    if (mine) {
-      actions.append(removeButton('Remove post', () => {
-        if (Greenery.set(postsKey, ownPosts().filter(item => item.id !== post.id))) {
+    if (mine || member?.admin) {
+      actions.append(removeButton('Remove post', async () => {
+        const removed = member
+          ? await publish({action: 'deletePost', id: post.id})
+          : Greenery.set(postsKey, ownPosts().filter(item => item.id !== post.id));
+        if (removed) {
           drafts.delete(post.id);
-          Greenery.set(key, null);
+          expanded.delete(post.id);
+          if (!member) Greenery.set(key, null);
           display();
           search.focus();
           Greenery.notify('Post removed.');
@@ -158,33 +211,38 @@
 
   function display() {
     const query = search.value.trim().toLowerCase();
-    const own = ownPosts();
-    const posts = filter.value === 'mine' ? own : filter.value === 'recommended'
-      ? recommended : [...own, ...samples, ...recommended];
+    const own = member ? shared.filter(post => post.mine) : ownPosts();
+    const posts = filter.value === 'mine' ? own : member ? shared :
+      filter.value === 'recommended' ? recommended : [...own, ...samples, ...recommended];
     feed.replaceChildren();
     for (const post of posts) {
       const terms = [post.username, post.content, ...post.tags].join(' ').toLowerCase();
       if (terms.includes(query)) feed.append(thread(post, own.includes(post)));
     }
     const total = feed.childElementCount;
-    count.textContent = (total ? `${total} post${total === 1 ? '' : 's'}` :
+    count.textContent = member && !shared.length
+      ? (error.hidden ? 'Start the first discussion.' : 'No discussions available.')
+      : (total ? `${total} post${total === 1 ? '' : 's'}` :
       'No matching posts. Try a different topic or filter.') +
       (unavailable && filter.value === 'all' ? ' Some sample posts could not load. Refresh to try again.' : '');
   }
 
-  postForm.onsubmit = event => {
+  postForm.onsubmit = async event => {
     event.preventDefault();
     const content = readMessage(postForm);
     if (!content) return;
-    const post = {
-      id: 'local-' + createId(), username: Greenery.name(), content, tags: [postForm.elements.topic.value]
-    };
-    if (!Greenery.set(postsKey, [post, ...ownPosts()])) return;
+    const topic = postForm.elements.topic.value;
+    if (member) {
+      if (!await publish({action: 'post', content, topic})) return;
+    } else {
+      const post = {id: 'local-' + createId(), username: Greenery.name(), content, tags: [topic]};
+      if (!Greenery.set(postsKey, [post, ...ownPosts()])) return;
+    }
     postForm.reset();
     search.value = '';
     filter.value = 'all';
     display();
-    Greenery.notify('Post saved on this device.');
+    Greenery.notify(member ? 'Post published.' : 'Post saved on this device.');
   };
   search.addEventListener('input', display);
   filter.addEventListener('change', display);
@@ -207,6 +265,13 @@
     };
   });
 
+  if (member) {
+    await loadShared();
+    display();
+    submit.disabled = false;
+    return;
+  }
+  submit.disabled = false;
   fetch('discussion.json').then(response => {
     if (!response.ok) throw new Error();
     return response.json();
@@ -219,4 +284,4 @@
       return {...post, id};
     });
   }).catch(() => { unavailable = true; }).finally(display);
-})();
+})().catch(error => { document.querySelector('#postCount').textContent = error.message; });

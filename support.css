@@ -66,6 +66,89 @@
   margin-top: .75rem;
 }
 
+#ticket-history {
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.history-header, .ticket-header, .reply-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
+.history-header h2, .ticket h3, .ticket p {
+  margin: 0;
+}
+
+#ticket-status, .ticket .ticket-meta {
+  margin-block: .4rem 1rem;
+  font-size: .94rem;
+}
+
+#ticket-list {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.ticket {
+  overflow-wrap: anywhere;
+}
+
+.ticket-state {
+  background: #e1f4da;
+  color: var(--green);
+  padding: .2rem .8rem;
+  font-size: .85rem;
+  font-weight: 650;
+  border-radius: 999px;
+}
+
+.ticket-state.closed {
+  background: var(--paper);
+  color: var(--muted);
+}
+
+.ticket-message, .ticket-answer p {
+  max-width: 80ch;
+  white-space: pre-wrap;
+}
+
+.ticket-answer {
+  margin-top: 1rem;
+  padding: .8rem 1rem;
+  background: var(--paper);
+  border-left: 3px solid var(--green);
+}
+
+.ticket-reply {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.reply-actions {
+  margin-top: .8rem;
+}
+
+.reply-actions label {
+  display: flex;
+  gap: .45rem;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.reply-actions input {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+}
+
 @media (max-width: 820px) {
   .support-grid { grid-template-columns: 1fr; }
 }
